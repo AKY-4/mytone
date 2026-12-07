@@ -1,0 +1,10 @@
+name = "mytome-www"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Trwały limit wysyłek formularza. Utwórz przestrzeń KV i wpisz jej identyfikator:
+#   npx wrangler kv namespace create RATE_LIMIT
+#
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "[identyfikator przestrzeni KV]"

@@ -1,0 +1,52 @@
+---
+// Ikony liniowe wg brandbooka: obrys 1,8 px, zaokrąglone końce, Grafit + akcent Morska mięta (.hl).
+interface Props {
+  name: 'dane' | 'research' | 'leady' | 'rozmowy' | 'ok';
+}
+const { name } = Astro.props;
+---
+
+<svg class="icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+  {
+    name === 'dane' && (
+      <>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5" />
+        <path class="hl" d="M9 13h6M9 17h3.5" />
+      </>
+    )
+  }
+  {
+    name === 'research' && (
+      <>
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path class="hl" d="M20.5 20.5l-5-5" />
+      </>
+    )
+  }
+  {
+    name === 'leady' && (
+      <>
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+        <path class="hl" d="M18.5 8v6M15.5 11h6" />
+      </>
+    )
+  }
+  {
+    name === 'rozmowy' && (
+      <>
+        <path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7.5L7 20.5v-4H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" />
+        <path class="hl" d="M8 10.5h8" />
+      </>
+    )
+  }
+  {
+    name === 'ok' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l2.8 2.8L16 9.5" />
+      </>
+    )
+  }
+</svg>

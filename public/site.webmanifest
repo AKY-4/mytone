@@ -1,0 +1,14 @@
+{
+  "name": "Mytome",
+  "short_name": "Mytome",
+  "description": "Sztuczna inteligencja po ludzku",
+  "lang": "pl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F6F3",
+  "theme_color": "#F7F6F3",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

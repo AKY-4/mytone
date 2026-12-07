@@ -1,0 +1,25 @@
+---
+// Logo poziome: sygnet + napis „mytome” (Oxanium 700).
+// negative = wariant na ciemne tło (Grafit → Kreda, Morska mięta → Mięta).
+interface Props {
+  negative?: boolean;
+}
+const { negative = false } = Astro.props;
+const dark = negative ? '#F7F6F3' : '#2E3742';
+const mint = negative ? '#4FD1C5' : '#0E8F86';
+---
+
+<span class:list={['logo', { 'logo--neg': negative }]}>
+  <svg class="logo__mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">
+    <circle cx="44" cy="15" r="7" fill={mint}></circle>
+    <path
+      d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56"
+      fill="none"
+      stroke={dark}
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path d="M12 45 H28" stroke={mint} stroke-width="8"></path>
+  </svg>
+  <span class="logo__word"><span class="logo__my">my</span>tome</span>
+</span>

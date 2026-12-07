@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Obrazek OG 1200×630</title>
+    <style>
+      @font-face {
+        font-family: 'Oxanium';
+        font-weight: 200 800;
+        src: url('../public/fonts/oxanium-latin-wght-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 200 1000;
+        src: url('../public/fonts/nunito-latin-wght-normal.woff2') format('woff2');
+        unicode-range: U+0000-00FF;
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 200 1000;
+        src: url('../public/fonts/nunito-latin-ext-wght-normal.woff2') format('woff2');
+        unicode-range: U+0100-02BA;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f7f6f3;
+        color: #2e3742;
+        font-family: 'Nunito', Arial, sans-serif;
+      }
+      .wrap {
+        position: relative;
+        height: 100%;
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font: 700 60px/1 'Oxanium', Arial, sans-serif;
+      }
+      .logo svg {
+        width: 68px;
+        height: 68px;
+      }
+      .mint {
+        color: #0e8f86;
+      }
+      h1 {
+        font: 700 84px/1.05 'Oxanium', Arial, sans-serif;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin-top: 28px;
+        font-size: 34px;
+        font-weight: 600;
+        color: #56616d;
+      }
+      .art {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 240px;
+        height: 420px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="logo">
+        <svg viewBox="0 0 64 64">
+          <circle cx="44" cy="15" r="7" fill="#0E8F86" />
+          <path
+            d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56"
+            fill="none"
+            stroke="#2E3742"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path d="M12 45 H28" stroke="#0E8F86" stroke-width="8" />
+        </svg>
+        <span><span class="mint">my</span>tome</span>
+      </div>
+      <div>
+        <h1>Sztuczna inteligencja<br /><span class="mint">po ludzku</span></h1>
+        <p>Wdrożymy AI dla Twojej firmy</p>
+      </div>
+      <svg class="art" viewBox="0 0 240 420">
+        <path
+          d="M60 460 V290 A70 70 0 0 1 200 290 V460"
+          fill="none"
+          stroke="#2E3742"
+          stroke-width="36"
+          stroke-linecap="round"
+        />
+        <circle cx="196" cy="130" r="24" fill="#0E8F86" />
+      </svg>
+    </div>
+  </body>
+</html>

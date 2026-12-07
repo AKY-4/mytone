@@ -1,0 +1,8 @@
+# Skopiuj ten plik jako .dev.vars, żeby testować formularz lokalnie (npm run preview:cf).
+# Tryb testowy: e-mail nie wychodzi, zgłoszenie pojawia się w terminalu.
+MAIL_DRY_RUN=1
+
+# Prawdziwa wysyłka: usuń MAIL_DRY_RUN i uzupełnij poniższe.
+# RESEND_API_KEY=
+# MAIL_TO=
+# MAIL_FROM=Mytome <formularz@twojadomena.pl>

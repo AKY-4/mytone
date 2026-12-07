@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.DS_Store
+lighthouse/
+
+# Jednoplikowa kopia do podglądu, generowana z dist/
+mytome-strona.html

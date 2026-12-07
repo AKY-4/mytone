@@ -1,0 +1,286 @@
+---
+import Icon from './Icon.astro';
+import { site, isPlaceholder } from '../../site.config.mjs';
+
+const fallback = isPlaceholder(site.email) ? '' : ` albo napisz na ${site.email}`;
+---
+
+<!--
+  Bez JS to zwykły formularz na jednej stronie: wszystkie pola widoczne, walidacja przeglądarki,
+  wysyłka POST i przekierowanie na /dziekujemy/. Skrypt poniżej dzieli go na trzy kroki.
+-->
+<form class="form" action={site.formEndpoint} method="post" data-form data-fallback={fallback}>
+  <div class="progress" data-progress hidden>
+    <span aria-live="polite" data-progress-text>Krok 1 z 3</span>
+    <span class="progress__bars" aria-hidden="true">
+      <span data-bar class="is-on"></span><span data-bar></span><span data-bar></span>
+    </span>
+  </div>
+
+  <fieldset data-step>
+    <legend>Kim jesteś?</legend>
+    <div class="field">
+      <label for="imie">Imię</label>
+      <input
+        id="imie"
+        name="imie"
+        type="text"
+        autocomplete="given-name"
+        required
+        maxlength="80"
+        aria-describedby="imie-blad"
+        data-err-missing="Podaj swoje imię."
+      />
+      <p class="field__error" id="imie-blad" hidden></p>
+    </div>
+    <div class="field">
+      <label for="firma">Nazwa firmy</label>
+      <input
+        id="firma"
+        name="firma"
+        type="text"
+        autocomplete="organization"
+        required
+        maxlength="120"
+        aria-describedby="firma-blad"
+        data-err-missing="Podaj nazwę firmy."
+      />
+      <p class="field__error" id="firma-blad" hidden></p>
+    </div>
+  </fieldset>
+
+  <fieldset data-step>
+    <legend>Jak się z&nbsp;Tobą skontaktować?</legend>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        required
+        maxlength="160"
+        aria-describedby="email-blad"
+        data-err-missing="Podaj adres e-mail."
+        data-err-invalid="Sprawdź adres e-mail. Przykład: jan@firma.pl"
+      />
+      <p class="field__error" id="email-blad" hidden></p>
+    </div>
+    <div class="field">
+      <label for="telefon">Telefon <span class="opt">(opcjonalnie)</span></label>
+      <input
+        id="telefon"
+        name="telefon"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        maxlength="20"
+        pattern="[0-9 +\(\)\-]{7,20}"
+        aria-describedby="telefon-blad"
+        data-err-invalid="Sprawdź numer telefonu. Przykład: 600 100 200"
+      />
+      <p class="field__error" id="telefon-blad" hidden></p>
+    </div>
+  </fieldset>
+
+  <fieldset data-step>
+    <legend>Coś jeszcze?</legend>
+    <div class="field">
+      <label for="wiadomosc">Wiadomość <span class="opt">(opcjonalnie)</span></label>
+      <textarea id="wiadomosc" name="wiadomosc" rows="4" maxlength="2000"></textarea>
+    </div>
+    <div class="check">
+      <input
+        id="zgoda"
+        name="zgoda"
+        type="checkbox"
+        value="tak"
+        required
+        aria-describedby="zgoda-blad"
+        data-err-missing="Zaznacz zgodę, żebyśmy mogli Ci odpowiedzieć."
+      />
+      <label for="zgoda">
+        Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. Szczegóły w&nbsp;<a
+          href="/polityka-prywatnosci/">polityce prywatności</a
+        >.
+      </label>
+      <p class="field__error" id="zgoda-blad" hidden></p>
+    </div>
+  </fieldset>
+
+  <!-- Pułapka na boty: człowiek tego pola nie widzi i nie wypełnia. -->
+  <div class="hp" aria-hidden="true">
+    <label for="website">Zostaw to pole puste</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="t" value="" data-time />
+
+  <p class="form__status" role="alert" data-status hidden></p>
+
+  <div class="form__actions">
+    <button class="btn btn--ghost" type="button" data-back hidden>Wstecz</button>
+    <button class="btn" type="button" data-next hidden>Dalej</button>
+    <button class="btn" type="submit" data-submit>Wyślij</button>
+  </div>
+</form>
+
+<div class="thanks" data-thanks tabindex="-1" hidden>
+  <Icon name="ok" />
+  <h3>Dziękujemy!</h3>
+  <p>Mamy Twoją wiadomość. Odezwiemy się najszybciej, jak się da.</p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+
+  if (form) {
+    type Field = HTMLInputElement | HTMLTextAreaElement;
+
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const progress = form.querySelector<HTMLElement>('[data-progress]')!;
+    const progressText = form.querySelector<HTMLElement>('[data-progress-text]')!;
+    const bars = [...form.querySelectorAll<HTMLElement>('[data-bar]')];
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const time = form.querySelector<HTMLInputElement>('[data-time]')!;
+    const thanks = document.querySelector<HTMLElement>('[data-thanks]')!;
+    const last = steps.length - 1;
+    let current = 0;
+    let sending = false;
+
+    // Od tej chwili walidację i komunikaty przejmuje skrypt.
+    form.noValidate = true;
+    form.classList.add('is-enhanced');
+    progress.hidden = false;
+    time.value = String(Date.now());
+
+    const fieldsOf = (step: HTMLFieldSetElement) => [...step.querySelectorAll<Field>('input, textarea')];
+
+    const errorFor = (field: Field): string => {
+      const empty = field instanceof HTMLInputElement && field.type === 'checkbox' ? !field.checked : !field.value.trim();
+      if (field.required && empty) return field.dataset.errMissing || 'Uzupełnij to pole.';
+      if (!empty && !field.validity.valid) return field.dataset.errInvalid || 'Sprawdź to pole.';
+      return '';
+    };
+
+    const validateField = (field: Field): boolean => {
+      const message = errorFor(field);
+      const box = document.getElementById(`${field.id}-blad`);
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      if (box) {
+        box.textContent = message;
+        box.hidden = !message;
+      }
+      return !message;
+    };
+
+    const validateStep = (): boolean => {
+      const invalid = fieldsOf(steps[current]).filter((field) => !validateField(field));
+      invalid[0]?.focus();
+      return invalid.length === 0;
+    };
+
+    const setStatus = (message: string) => {
+      status.textContent = message;
+      status.hidden = !message;
+    };
+
+    const show = (index: number, moveFocus: boolean) => {
+      current = index;
+      steps.forEach((step, i) => (step.hidden = i !== current));
+      back.hidden = current === 0;
+      next.hidden = current === last;
+      submit.hidden = current !== last;
+      progressText.textContent = `Krok ${current + 1} z ${steps.length}`;
+      bars.forEach((bar, i) => bar.classList.toggle('is-on', i <= current));
+      setStatus('');
+      if (moveFocus) fieldsOf(steps[current])[0]?.focus();
+    };
+
+    // Prosty limit po stronie przeglądarki: najwyżej 3 wysyłki na 10 minut.
+    // Właściwy limit pilnuje serwer.
+    const KEY = 'mytome-form';
+    const WINDOW = 10 * 60 * 1000;
+    const recent = (): number[] => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || '[]') as number[];
+        return saved.filter((stamp) => Date.now() - stamp < WINDOW);
+      } catch {
+        return [];
+      }
+    };
+    const remember = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...recent(), Date.now()]));
+      } catch {
+        /* brak dostępu do localStorage niczego nie psuje */
+      }
+    };
+
+    const tooMany = 'Za dużo zgłoszeń naraz. Spróbuj ponownie za kilka minut.';
+    const failed = `Nie udało się wysłać wiadomości. Spróbuj jeszcze raz${form.dataset.fallback || ''}.`;
+
+    const send = async () => {
+      if (sending) return;
+      if (recent().length >= 3) return setStatus(tooMany);
+
+      sending = true;
+      setStatus('');
+      submit.setAttribute('aria-disabled', 'true');
+      submit.textContent = 'Wysyłam…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          remember();
+          form.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+          form.reset();
+        } else if (response.status === 429) {
+          setStatus(tooMany);
+        } else {
+          const data = (await response.json().catch(() => null)) as { error?: string } | null;
+          setStatus(response.status === 422 && data?.error ? data.error : failed);
+        }
+      } catch {
+        setStatus(failed);
+      } finally {
+        sending = false;
+        submit.removeAttribute('aria-disabled');
+        submit.textContent = 'Wyślij';
+      }
+    };
+
+    next.addEventListener('click', () => {
+      if (validateStep()) show(current + 1, true);
+    });
+
+    back.addEventListener('click', () => show(current - 1, true));
+
+    // Enter w polu działa jak „Dalej”, a na ostatnim kroku wysyła formularz.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validateStep()) return;
+      if (current < last) show(current + 1, true);
+      else send();
+    });
+
+    // Komunikat znika, gdy tylko pole zostanie poprawione.
+    form.addEventListener('input', (event) => {
+      const field = event.target as Field;
+      if (field.getAttribute?.('aria-invalid') === 'true') validateField(field);
+    });
+
+    show(0, false);
+  }
+</script>

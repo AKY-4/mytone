@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../../site.config.mjs';
+
+const url = site.url;
+
+const reasons = [
+  'Indywidualne podejście',
+  'Lokalne wsparcie',
+  'Polskie rozwiązania dla polskich firm',
+  'Wsparcie po wdrożeniu',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${url}/#organization`,
+      name: site.name,
+      legalName: site.company,
+      url: `${url}/`,
+      logo: `${url}/icon-512.png`,
+      slogan: site.claim,
+      description: site.description,
+      email: site.email,
+      telephone: site.phone,
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${url}/#service`,
+      name: site.name,
+      url: `${url}/`,
+      image: `${url}/og.png`,
+      logo: `${url}/icon-512.png`,
+      slogan: site.claim,
+      description: site.description,
+      parentOrganization: { '@id': `${url}/#organization` },
+      email: site.email,
+      telephone: site.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address.street,
+        postalCode: site.address.postalCode,
+        addressLocality: site.address.city,
+        addressCountry: 'PL',
+      },
+      areaServed: { '@type': 'Country', name: 'Polska' },
+      knowsLanguage: 'pl',
+      serviceType: [
+        'Wdrożenia AI dla małych firm',
+        'Automatyzacja procesów w firmie',
+        'Audyt procesów pod kątem sztucznej inteligencji',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${url}/#website`,
+      url: `${url}/`,
+      name: site.name,
+      inLanguage: 'pl-PL',
+      publisher: { '@id': `${url}/#organization` },
+    },
+  ],
+};
+---
+
+<Base title={site.title} description={site.description} jsonLd={jsonLd} home>
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>Sztuczna inteligencja <span class="accent">po ludzku</span></h1>
+        <p class="lead">Wdrożymy AI dla Twojej firmy.</p>
+        <a class="btn" href="#kontakt">Porozmawiajmy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pomagamy" aria-labelledby="pomagamy-h">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="pomagamy-h">W czym <span class="accent">pomagamy</span></h2>
+        <p>Realizujemy wdrożenia narzędzi wspieranych sztuczną inteligencją, dostosowane do indywidualnych potrzeb.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="jak-dzialamy" aria-labelledby="jak-h">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="jak-h">Jak <span class="accent">działamy</span></h2>
+      </div>
+      <div class="paths">
+        <article class="card path">
+          <h3>Wiesz, co chcesz zmienić?</h3>
+          <p>Wdrażamy to.</p>
+        </article>
+        <article class="card path">
+          <h3>Nie masz pomysłu?</h3>
+          <p>Robimy audyt, znajdujemy i&nbsp;wdrażamy rozwiązanie.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dlaczego" aria-labelledby="dlaczego-h">
+    <div class="container">
+      <div class="why">
+        <div class="section__head">
+          <h2 id="dlaczego-h">Dlaczego <span class="accent">Mytome</span></h2>
+        </div>
+        <ul class="why__list">
+          {reasons.map((reason) => <li>{reason}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="container contact__in">
+      <div class="contact__intro">
+        <h2 id="kontakt-h">Porozmawiajmy</h2>
+        <p>Opowiedz, co zabiera czas w&nbsp;Twojej firmie. Powiemy, co da się z&nbsp;tym zrobić.</p>
+        <svg class="contact__art" viewBox="0 0 176 150" aria-hidden="true" focusable="false">
+          <path
+            d="M16 142 V84 A56 56 0 0 1 128 84 V142"
+            fill="none"
+            stroke="#E6E4DE"
+            stroke-width="18"
+            stroke-linecap="round"></path>
+          <circle cx="150" cy="22" r="12" fill="#0E8F86"></circle>
+        </svg>
+      </div>
+      <div class="card form-card">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>

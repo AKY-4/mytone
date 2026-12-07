@@ -1,0 +1,85 @@
+---
+// SZABLON. Uzupełnij placeholdery w nawiasach kwadratowych i daj tekst do sprawdzenia prawnikowi.
+import Base from '../layouts/Base.astro';
+import { site } from '../../site.config.mjs';
+---
+
+<Base
+  title="Polityka prywatności | Mytome"
+  description="Jak Mytome przetwarza dane z formularza kontaktowego: jakie dane, po co, jak długo i jakie masz prawa."
+>
+  <div class="container page">
+    <article class="prose">
+      <h1>Polityka prywatności</h1>
+      <p>Ostatnia aktualizacja: [data].</p>
+      <p>
+        Piszemy krótko i&nbsp;po ludzku. Tu dowiesz się, co robimy z&nbsp;danymi, które zostawiasz w&nbsp;formularzu
+        kontaktowym.
+      </p>
+
+      <h2>Kto odpowiada za Twoje dane</h2>
+      <p>
+        Administratorem danych jest {site.company}, [adres siedziby], NIP: [NIP]. W&nbsp;sprawach danych napisz na
+        adres {site.email}.
+      </p>
+
+      <h2>Jakie dane zbieramy</h2>
+      <ul>
+        <li>imię i&nbsp;nazwę firmy,</li>
+        <li>adres e-mail,</li>
+        <li>numer telefonu, jeśli go podasz,</li>
+        <li>treść wiadomości, jeśli ją wpiszesz.</li>
+      </ul>
+
+      <h2>Po co i na jakiej podstawie</h2>
+      <p>
+        Danych używamy tylko po to, żeby odpowiedzieć na Twoje zgłoszenie i&nbsp;przygotować ofertę, jeśli o&nbsp;nią
+        prosisz. Podstawą jest Twoja zgoda (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;a RODO) oraz działania przed zawarciem
+        umowy (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;b RODO).
+      </p>
+      <p>Nie wysyłamy newslettera i&nbsp;nie sprzedajemy danych.</p>
+
+      <h2>Komu przekazujemy dane</h2>
+      <p>Korzystamy z&nbsp;usług firm, które pomagają nam prowadzić stronę i&nbsp;pocztę:</p>
+      <ul>
+        <li>[dostawca hostingu, np. Cloudflare] – utrzymanie strony i&nbsp;obsługa formularza,</li>
+        <li>[dostawca wysyłki e-mail, np. Resend] – dostarczenie zgłoszenia na naszą skrzynkę,</li>
+        <li>[dostawca poczty firmowej] – skrzynka, na którą trafia zgłoszenie.</li>
+      </ul>
+      <p>
+        [Jeśli któryś dostawca przetwarza dane poza Europejskim Obszarem Gospodarczym, opisz to tutaj: kraj
+        i&nbsp;podstawa przekazania, np. standardowe klauzule umowne.]
+      </p>
+
+      <h2>Jak długo przechowujemy dane</h2>
+      <p>
+        Do czasu zakończenia rozmowy, nie dłużej niż [okres, np. 12 miesięcy] od ostatniego kontaktu. Jeśli
+        zaczniemy współpracę, dane przechowujemy tak długo, jak wymaga tego umowa i&nbsp;przepisy.
+      </p>
+
+      <h2>Twoje prawa</h2>
+      <ul>
+        <li>dostęp do danych i&nbsp;ich kopia,</li>
+        <li>poprawienie danych,</li>
+        <li>usunięcie danych,</li>
+        <li>ograniczenie przetwarzania,</li>
+        <li>przeniesienie danych,</li>
+        <li>wycofanie zgody w&nbsp;dowolnej chwili,</li>
+        <li>skarga do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</li>
+      </ul>
+      <p>Wystarczy, że napiszesz na adres {site.email}.</p>
+
+      <h2>Pliki cookie</h2>
+      <p>
+        Strona nie używa plików cookie do śledzenia ani reklam. Nie korzystamy z&nbsp;zewnętrznych narzędzi
+        analitycznych. Żeby ograniczyć spam, przeglądarka zapamiętuje godzinę
+        wysłania formularza (ta informacja nie opuszcza Twojego urządzenia), a&nbsp;serwer przez 10 minut
+        przechowuje zaszyfrowany skrót adresu IP.
+      </p>
+      <p>[Jeśli dodasz analitykę lub inne narzędzia, uzupełnij ten punkt.]</p>
+
+      <h2>Zmiany</h2>
+      <p>Gdy coś się zmieni, zaktualizujemy tę stronę i&nbsp;datę na górze.</p>
+    </article>
+  </div>
+</Base>

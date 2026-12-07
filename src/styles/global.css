@@ -1,0 +1,800 @@
+/* ---------- Fonty (self-hosted, tylko latin + latin-ext) ---------- */
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/oxanium-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/oxanium-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/nunito-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Czcionki zastępcze o metrykach zbliżonych do docelowych: podmiana fontu nie przesuwa układu. */
+@font-face {
+  font-family: 'Oxanium Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 76.0654%;
+  descent-override: 20.2199%;
+  line-gap-override: 24.0713%;
+  size-adjust: 103.8581%;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 99.7134%;
+  descent-override: 34.8159%;
+  line-gap-override: 0%;
+  size-adjust: 101.3906%;
+}
+
+/* ---------- Zmienne marki ---------- */
+:root {
+  --grafit: #2e3742;
+  --morska: #0e8f86;
+  --morska-ciemna: #0b7a72;
+  --mieta: #4fd1c5;
+  --kreda: #f7f6f3;
+  --bialy: #fff;
+
+  --tekst-2: #56616d; /* Grafit rozjaśniony, kontrast 5,9:1 na Kredzie */
+  --linia: #e6e4de;
+  --ramka-pola: #7a8490; /* kontrast 3,9:1 na bieli */
+  --blad: #a83e2e;
+
+  --r: 16px;
+  --font-head: 'Oxanium', 'Oxanium Fallback', Arial, sans-serif;
+  --font-body: 'Nunito', 'Nunito Fallback', Arial, sans-serif;
+
+  --sekcja: clamp(4.5rem, 3rem + 7vw, 8.5rem);
+}
+
+/* ---------- Podstawa ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--kreda);
+  color: var(--grafit);
+  font: 400 1rem/1.625 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-head);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--morska);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--grafit);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--grafit);
+  color: var(--kreda);
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.accent {
+  color: var(--morska);
+}
+
+/* ---------- Przyciski ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.75rem;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--morska);
+  color: var(--bialy);
+  /* Biały na Morskiej mięcie: zgodnie z brandbookiem tylko pogrubiony, od 19 px. */
+  font: 800 1.1875rem/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--morska-ciemna);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  border-radius: var(--r);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--grafit);
+  box-shadow: inset 0 0 0 2px var(--grafit);
+}
+
+.btn--ghost:hover {
+  background: var(--grafit);
+  color: var(--kreda);
+}
+
+.btn--sm {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.btn[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--grafit);
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+}
+
+.logo__word {
+  font: 700 2rem/1 var(--font-head);
+}
+
+.logo__my {
+  color: var(--morska);
+}
+
+.logo--neg {
+  color: var(--kreda);
+}
+
+.logo--neg .logo__my {
+  color: var(--mieta);
+}
+
+/* ---------- Nagłówek ---------- */
+.header {
+  padding-block: 1.25rem;
+}
+
+.header__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: clamp(3.5rem, 1.5rem + 8vw, 8rem) var(--sekcja);
+  text-align: center;
+}
+
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.35rem + 5.2vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.lead {
+  max-width: 31em;
+  margin: 1.5rem auto 2.25rem;
+  color: var(--tekst-2);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  line-height: 1.5;
+}
+
+/* ---------- Sekcje ---------- */
+.section {
+  padding-bottom: var(--sekcja);
+}
+
+.section__head {
+  margin-bottom: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  text-align: center;
+}
+
+.section__head h2,
+.contact h2 {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.25rem + 2.2vw, 2.75rem);
+  line-height: 1.15;
+}
+
+/* Łuk z sygnetu pod nagłówkiem sekcji. */
+.section__head h2::after {
+  content: '';
+  display: block;
+  width: 3.25rem;
+  height: 1.625rem;
+  margin: 1.25rem auto 0;
+  border: 5px solid var(--morska);
+  border-bottom: 0;
+  border-radius: 1.625rem 1.625rem 0 0;
+}
+
+.section__head:last-child {
+  margin-bottom: 0;
+}
+
+.section__head p {
+  max-width: 34em;
+  margin: 1.25rem auto 0;
+  color: var(--tekst-2);
+  font-size: 1.125rem;
+}
+
+.card {
+  background: var(--bialy);
+  border: 1px solid var(--linia);
+  border-radius: var(--r);
+}
+
+/* ---------- Ikony ---------- */
+.icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--grafit);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .hl {
+  stroke: var(--morska);
+}
+
+/* ---------- Jak działamy ---------- */
+.paths {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.path {
+  padding: clamp(1.75rem, 1rem + 3vw, 3rem);
+}
+
+/* Kropka z sygnetu. */
+.path::before {
+  content: '';
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--morska);
+}
+
+.path h3 {
+  font: 600 clamp(1.5rem, 1.25rem + 1.1vw, 2rem) / 1.2 var(--font-head);
+  text-wrap: balance;
+}
+
+.path p {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  color: var(--tekst-2);
+}
+
+@media (min-width: 48rem) {
+  .paths {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Dlaczego Mytome ---------- */
+.why {
+  padding: clamp(2.5rem, 1.5rem + 5vw, 5rem) clamp(1.5rem, 0.5rem + 5vw, 5rem);
+  border-radius: var(--r);
+  background: var(--grafit);
+  color: var(--kreda);
+}
+
+.why :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--mieta);
+}
+
+.why .accent {
+  color: var(--mieta);
+}
+
+.why .section__head h2::after {
+  border-color: var(--mieta);
+}
+
+.why__list {
+  display: grid;
+  gap: 2rem 1.5rem;
+}
+
+.why__list li {
+  font: 600 1.375rem/1.25 var(--font-head);
+  text-wrap: balance;
+}
+
+.why__list li::before {
+  content: '';
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-bottom: 0.875rem;
+  border-radius: 50%;
+  background: var(--mieta);
+}
+
+@media (min-width: 40rem) {
+  .why__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .why__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Kontakt ---------- */
+.contact__in {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.contact__intro p {
+  max-width: 24em;
+  margin-top: 1.25rem;
+  color: var(--tekst-2);
+  font-size: 1.125rem;
+}
+
+.contact__art {
+  display: none;
+  width: 11rem;
+  margin-top: 3.5rem;
+}
+
+.form-card {
+  padding: clamp(1.5rem, 0.75rem + 3.5vw, 2.5rem);
+}
+
+@media (min-width: 56rem) {
+  .contact__in {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact__art {
+    display: block;
+  }
+}
+
+/* ---------- Formularz ---------- */
+.form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form fieldset + fieldset {
+  margin-top: 2.25rem;
+}
+
+.form legend {
+  margin-bottom: 1.25rem;
+  padding: 0;
+  font: 800 1.25rem/1.4 var(--font-body);
+}
+
+.form.is-enhanced fieldset:not([hidden]) {
+  animation: step-in 0.2s ease-out;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  color: var(--tekst-2);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.progress__bars {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.progress__bars span {
+  width: 2rem;
+  height: 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--linia);
+  transition: background-color 0.2s ease;
+}
+
+.progress__bars span.is-on {
+  background: var(--morska);
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field + .field {
+  margin-top: 1.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.opt {
+  color: var(--tekst-2);
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--ramka-pola);
+  border-radius: 12px;
+  background: var(--bialy);
+  color: var(--grafit);
+  font: inherit;
+}
+
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--morska);
+  outline-offset: 2px;
+  border-color: var(--grafit);
+  border-radius: 12px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--blad);
+  border-width: 2px;
+}
+
+.field__error {
+  color: var(--blad);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.375rem 0.875rem;
+  margin-top: 1.5rem;
+}
+
+.check input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--morska);
+}
+
+.check .field__error {
+  grid-column: 2;
+}
+
+/* Pułapka na boty: pole poza ekranem, niewidoczne też dla czytników. */
+.hp {
+  position: absolute;
+  left: -200vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.form__actions .btn:not(.btn--ghost) {
+  margin-left: auto;
+}
+
+.form__status {
+  margin-top: 1.25rem;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--blad);
+  border-radius: 12px;
+  color: var(--blad);
+  font-weight: 600;
+}
+
+.thanks {
+  padding-block: 1.5rem;
+  text-align: center;
+}
+
+.thanks:focus-visible {
+  outline: 0;
+}
+
+.thanks .icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1.25rem;
+  stroke: var(--morska);
+}
+
+.thanks h3 {
+  font: 600 2rem/1.2 var(--font-head);
+}
+
+.thanks p {
+  margin-top: 0.5rem;
+  color: var(--tekst-2);
+  font-size: 1.125rem;
+}
+
+/* ---------- Stopka ---------- */
+.footer {
+  padding-block: 3.5rem 2rem;
+  background: var(--grafit);
+  color: var(--kreda);
+}
+
+.footer a {
+  text-decoration-color: var(--mieta);
+}
+
+.footer__in {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.footer__about {
+  max-width: 24em;
+  margin-top: 1.25rem;
+}
+
+.footer__col {
+  font-style: normal;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.footer__col a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.footer__bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(247 246 243 / 0.18);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+  .footer__in {
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 4rem;
+  }
+}
+
+/* ---------- Podstrony tekstowe ---------- */
+.page {
+  padding-block: clamp(2rem, 1rem + 4vw, 4rem) var(--sekcja);
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.prose h1 {
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+  line-height: 1.1;
+}
+
+.prose h2 {
+  margin-top: 2.75rem;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.prose p,
+.prose ul {
+  margin-top: 1rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: 0.375rem;
+}
+
+.prose .note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--r);
+  background: var(--bialy);
+  border: 1px solid var(--linia);
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  max-width: 36rem;
+}
+
+.message h1 {
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.message p {
+  color: var(--tekst-2);
+  font-size: 1.25rem;
+}
+
+/* ---------- Mniej ruchu ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mytome – szkic A</title>
+    <style>
+      @font-face {
+        font-family: 'Oxanium';
+        font-weight: 200 800;
+        font-display: swap;
+        src: url(fonts/oxanium-latin-wght-normal.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Oxanium';
+        font-weight: 200 800;
+        font-display: swap;
+        src: url(fonts/oxanium-latin-ext-wght-normal.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 200 1000;
+        font-display: swap;
+        src: url(fonts/nunito-latin-wght-normal.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 200 1000;
+        font-display: swap;
+        src: url(fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      :root {
+        --grafit: #2e3742;
+        --morska: #0e8f86;
+        --morska-ciemna: #0b7a72;
+        --mieta: #4fd1c5;
+        --kreda: #f7f6f3;
+        --bialy: #fff;
+        --tekst-2: #56616d;
+        --linia: #e6e4de;
+        --ramka-pola: #7a8490;
+        --blad: #a83e2e;
+        --head: 'Oxanium', Arial, sans-serif;
+        --body: 'Nunito', Arial, sans-serif;
+        --odstep: clamp(4.5rem, 3rem + 6vw, 8rem);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--kreda);
+        color: var(--grafit);
+        font: 400 1.0625rem/1.6 var(--body);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd {
+        margin: 0;
+      }
+      ul,
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--head);
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+      p {
+        text-wrap: pretty;
+      }
+      svg,
+      img {
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration-color: var(--morska);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--grafit);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .wrap {
+        width: min(100% - 2.5rem, 74rem);
+        margin-inline: auto;
+      }
+      .sec {
+        padding-block: var(--odstep);
+      }
+      .sec h2 {
+        font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .sec__lead {
+        margin-top: 1rem;
+        max-width: 34rem;
+        font-size: 1.1875rem;
+        color: var(--tekst-2);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.25rem;
+        padding: 0.75rem 1.6rem;
+        border: 2px solid var(--morska-ciemna);
+        border-radius: 12px;
+        background: var(--morska-ciemna);
+        color: #fff;
+        font: 700 1.0625rem/1.2 var(--body);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--grafit);
+        border-color: var(--grafit);
+      }
+      .btn--ghost {
+        background: transparent;
+        border-color: var(--grafit);
+        color: var(--grafit);
+      }
+      .btn--ghost:hover {
+        background: var(--grafit);
+        color: var(--kreda);
+      }
+      .btn--sm {
+        min-height: 2.5rem;
+        padding: 0.4rem 1rem;
+        border-radius: 10px;
+        font-size: 0.9375rem;
+      }
+      .btn.is-done,
+      .btn.is-done:hover {
+        background: transparent;
+        border-color: var(--morska);
+        color: var(--morska-ciemna);
+        cursor: default;
+      }
+
+      /* ---------- Nagłówek ---------- */
+      .top {
+        padding-block: 1.5rem;
+      }
+      .top__in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        font: 700 1.6rem/1 var(--head);
+      }
+      .logo span span {
+        color: var(--morska);
+      }
+      .logo--neg {
+        color: var(--kreda);
+      }
+      .logo--neg span span {
+        color: var(--mieta);
+      }
+      .top__nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-weight: 700;
+      }
+
+      /* ---------- Hero: lista zadań steruje demem ---------- */
+      .hero {
+        padding-block: clamp(2rem, 5vw, 4.5rem) var(--odstep);
+      }
+      .hero h1 {
+        font-size: clamp(2.4rem, 0.9rem + 6.4vw, 5.75rem);
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+        align-items: start;
+      }
+      .hero__lead {
+        font-size: 1.375rem;
+        line-height: 1.4;
+      }
+      .hero__say {
+        margin-top: 2.25rem;
+        color: var(--tekst-2);
+      }
+      .tasks {
+        margin-top: 0.5rem;
+      }
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        width: 100%;
+        padding: 0.6rem 0;
+        border: 0;
+        background: none;
+        color: var(--tekst-2);
+        font: 600 1.375rem/1.2 var(--head);
+        text-align: left;
+        cursor: pointer;
+      }
+      .task::before {
+        content: '';
+        flex: none;
+        width: 0.875rem;
+        height: 0.875rem;
+        border: 2px solid var(--ramka-pola);
+        border-radius: 50%;
+      }
+      /* Linia od wybranego zadania prowadzi wzrok do dema po prawej. */
+      .task::after {
+        content: '';
+        flex: 1;
+        height: 2px;
+        background: var(--morska);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.35s ease;
+      }
+      .task:hover {
+        color: var(--grafit);
+      }
+      .task[aria-selected='true'] {
+        color: var(--grafit);
+      }
+      .task[aria-selected='true']::before {
+        border-color: var(--morska);
+        background: var(--morska);
+      }
+      .task[aria-selected='true']::after {
+        transform: scaleX(1);
+      }
+      .hero__cta {
+        margin-top: 2.25rem;
+      }
+
+      .sheet {
+        position: relative;
+        width: 82%;
+        padding: 1.25rem 1.5rem 1.4rem;
+        border: 1px solid var(--linia);
+        border-radius: 4px;
+        background: var(--bialy);
+        box-shadow: 0 18px 28px -24px rgba(46, 55, 66, 0.55);
+        transform: rotate(-1.1deg);
+      }
+      .kind {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--tekst-2);
+      }
+      .sheet__meta {
+        margin-top: 0.6rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--linia);
+        font-size: 0.9375rem;
+      }
+      .sheet__meta div {
+        display: flex;
+        gap: 0.6rem;
+      }
+      .sheet__meta dt {
+        flex: none;
+        width: 3.5rem;
+        color: var(--tekst-2);
+      }
+      .sheet__meta dd {
+        font-weight: 700;
+      }
+      .sheet__body {
+        margin-top: 0.8rem;
+      }
+      .sheet__body + .sheet__body {
+        margin-top: 0.5rem;
+      }
+      .sheet table {
+        width: 100%;
+        margin-top: 0.7rem;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .sheet th,
+      .sheet td {
+        padding: 0.3rem 0;
+        border-bottom: 1px solid var(--linia);
+        font-weight: 400;
+        text-align: left;
+      }
+      .sheet td:last-child,
+      .sheet th:last-child {
+        text-align: right;
+      }
+      .sheet tfoot td {
+        border: 0;
+        font-weight: 700;
+      }
+      .sheet__files li {
+        display: flex;
+        gap: 0.75rem;
+        align-items: baseline;
+        padding: 0.45rem 0;
+        border-bottom: 1px solid var(--linia);
+      }
+      .sheet__files li span {
+        margin-left: auto;
+        font-size: 0.875rem;
+        color: var(--tekst-2);
+      }
+
+      .flow {
+        position: relative;
+        height: 3.25rem;
+        margin-left: 22%;
+        border-left: 2px dashed var(--ramka-pola);
+      }
+      .flow span {
+        position: absolute;
+        left: -0.5625rem;
+        bottom: -0.5rem;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        background: var(--mieta);
+        box-shadow: 0 0 0 4px var(--kreda);
+      }
+
+      .result {
+        position: relative;
+        width: 88%;
+        margin-left: auto;
+        border: 2px solid var(--grafit);
+        border-radius: 14px;
+        background: var(--bialy);
+        overflow: hidden;
+      }
+      .result__bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.7rem 1.15rem;
+        background: var(--grafit);
+        color: var(--kreda);
+        font: 600 1rem/1.3 var(--head);
+      }
+      .result__bar span:last-child {
+        color: var(--mieta);
+        text-align: right;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 0.6rem 1.15rem;
+        border-bottom: 1px solid var(--linia);
+      }
+      .row dt {
+        font-size: 0.9375rem;
+        color: var(--tekst-2);
+      }
+      .row dd {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .row dd small {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--tekst-2);
+      }
+      .row--check {
+        background: color-mix(in srgb, var(--mieta) 16%, var(--bialy));
+      }
+      .row--text {
+        display: block;
+      }
+      .row--text dd {
+        font-weight: 400;
+      }
+      .result__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 1.15rem;
+        font-size: 0.9375rem;
+        color: var(--tekst-2);
+      }
+      .demo__note {
+        margin-top: 1.25rem;
+        margin-left: 12%;
+        font-size: 0.9375rem;
+        color: var(--tekst-2);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .scene.is-playing .flow span {
+          animation: wedruj 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+        }
+        .scene.is-playing .row,
+        .scene.is-playing .result__foot {
+          animation: wpisz 0.4s ease both;
+          animation-delay: calc(0.85s + var(--i, 0) * 0.16s);
+        }
+        .row:nth-child(2) { --i: 1; }
+        .row:nth-child(3) { --i: 2; }
+        .row:nth-child(4) { --i: 3; }
+        .row:nth-child(5) { --i: 4; }
+        .row:nth-child(6) { --i: 5; }
+        .result__foot { --i: 6; }
+      }
+      @keyframes wedruj {
+        from { transform: translateY(-3.6rem) scale(0.6); }
+        to { transform: none; }
+      }
+      @keyframes wpisz {
+        from { opacity: 0; transform: translateX(-0.5rem); }
+        to { opacity: 1; transform: none; }
+      }
+
+      /* ---------- Pas z deklaracją ---------- */
+      .claim {
+        background: var(--grafit);
+        color: var(--kreda);
+      }
+      .claim__in {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: clamp(1.5rem, 5vw, 4.5rem);
+        align-items: end;
+        padding-block: clamp(3.5rem, 7vw, 6rem);
+      }
+      .claim__big {
+        font: 700 clamp(1.9rem, 1.2rem + 3vw, 3.5rem) / 1.05 var(--head);
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+      .claim__rest {
+        font-size: 1.25rem;
+        line-height: 1.5;
+      }
+      .claim__rest strong {
+        color: var(--mieta);
+      }
+
+      /* ---------- Chmura albo lokalnie: jeden przełącznik, jeden rysunek ---------- */
+      .where__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: center;
+      }
+      .switch {
+        display: inline-flex;
+        margin-top: 2rem;
+        padding: 4px;
+        border: 2px solid var(--grafit);
+        border-radius: 14px;
+        background: var(--bialy);
+      }
+      .switch button {
+        min-height: 2.75rem;
+        padding: 0.4rem 1.1rem;
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .switch button[aria-pressed='true'] {
+        background: var(--grafit);
+        color: var(--kreda);
+      }
+      .where__text {
+        margin-top: 1.5rem;
+        max-width: 30rem;
+        min-height: 5.5em;
+        font-size: 1.1875rem;
+      }
+      .where__panel {
+        padding: clamp(1.5rem, 4vw, 3rem);
+        border-radius: 24px;
+        background: var(--bialy);
+      }
+      .where__art {
+        width: 100%;
+        height: auto;
+        fill: none;
+        stroke: var(--grafit);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .where__art text {
+        font: 700 17px var(--head);
+        fill: var(--grafit);
+        stroke: none;
+      }
+      .where__art .tor {
+        stroke: var(--ramka-pola);
+        stroke-width: 2;
+        stroke-dasharray: 1 7;
+      }
+      .where__art .mur {
+        stroke: var(--morska);
+        stroke-dasharray: 1 9;
+      }
+      .where__art .kropka {
+        fill: var(--morska);
+        stroke: none;
+      }
+      .where__art .kropka--stala {
+        display: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .where__art .kropka--ruch {
+          display: none;
+        }
+        .where__art .kropka--stala {
+          display: inline;
+        }
+      }
+
+      /* ---------- Pole „Jaki problem mamy rozwiązać?” ---------- */
+      .need {
+        padding-block: 0 var(--odstep);
+      }
+      .need__in {
+        max-width: 52rem;
+      }
+      .need__ask {
+        font: 700 clamp(1.9rem, 1.3rem + 2.4vw, 3rem) / 1.08 var(--head);
+        letter-spacing: -0.01em;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.75rem;
+        padding: 0.4rem 0.4rem 0.4rem 1.4rem;
+        border: 2px solid var(--grafit);
+        border-radius: 999px;
+        background: var(--bialy);
+      }
+      .bar:focus-within {
+        border-color: var(--morska);
+        box-shadow: 0 0 0 3px var(--mieta);
+      }
+      .bar input {
+        flex: 1;
+        min-width: 0;
+        height: 3.25rem;
+        border: 0;
+        background: none;
+        font-size: 1.1875rem;
+        outline: none;
+      }
+      .bar input::placeholder {
+        color: var(--tekst-2);
+        opacity: 1;
+      }
+      .bar button {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        border: 0;
+        border-radius: 50%;
+        background: var(--morska-ciemna);
+        cursor: pointer;
+      }
+      .bar button:hover {
+        background: var(--grafit);
+      }
+      .bar svg {
+        width: 1.4rem;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .need__more {
+        margin-top: 1.5rem;
+      }
+      .need__more > p:first-child {
+        font: 700 1.25rem/1.2 var(--head);
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+        margin-top: 1rem;
+      }
+      .field--wide {
+        grid-column: 1 / -1;
+      }
+      .field label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+      }
+      .field label span {
+        font-weight: 400;
+        color: var(--tekst-2);
+      }
+      .field input,
+      .field textarea {
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.6rem 0.85rem;
+        border: 1.5px solid var(--ramka-pola);
+        border-radius: 10px;
+        background: var(--bialy);
+      }
+      .field input:focus-visible,
+      .field textarea:focus-visible {
+        outline: 3px solid var(--mieta);
+        outline-offset: 0;
+        border-color: var(--morska);
+      }
+      .field [aria-invalid='true'] {
+        border-color: var(--blad);
+      }
+      .check {
+        display: flex;
+        gap: 0.7rem;
+        margin-top: 1rem;
+        font-size: 0.9375rem;
+        color: var(--tekst-2);
+      }
+      .check input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.15rem;
+        accent-color: var(--morska-ciemna);
+      }
+      .send {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+      .send p {
+        font-size: 0.9375rem;
+        color: var(--blad);
+      }
+      .thanks {
+        margin-top: 1.5rem;
+        padding: 1.25rem 1.5rem;
+        border-left: 4px solid var(--morska);
+        background: var(--bialy);
+        font-weight: 700;
+      }
+
+      /* ---------- Jak działamy: dwie ścieżki do tego samego punktu ---------- */
+      .how {
+        background: var(--bialy);
+      }
+      .lanes {
+        margin-top: clamp(2.5rem, 5vw, 4rem);
+      }
+      .lane {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: 2rem;
+        padding-block: 2rem;
+        border-top: 1px solid var(--linia);
+      }
+      .lane:last-child {
+        border-bottom: 1px solid var(--linia);
+      }
+      .lane h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      .steps {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        padding-top: 2rem;
+      }
+      .steps::before {
+        content: '';
+        position: absolute;
+        top: 0.4375rem;
+        left: 0;
+        width: calc((100% - 2rem) / 3 * 2 + 2rem + 0.5rem);
+        height: 2px;
+        background: var(--grafit);
+      }
+      .steps li {
+        position: relative;
+        font-weight: 700;
+      }
+      .steps li::before {
+        content: '';
+        position: absolute;
+        top: -2rem;
+        left: 0;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid var(--grafit);
+        border-radius: 50%;
+        background: var(--bialy);
+      }
+      .steps li:last-child {
+        grid-column: 3;
+      }
+      .steps li:last-child::before {
+        border-color: var(--morska);
+        background: var(--morska);
+      }
+
+      /* ---------- Dlaczego Mytome ---------- */
+      .why__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 clamp(2rem, 5vw, 4.5rem);
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+      .why__list li {
+        padding-block: 1.5rem;
+        border-top: 2px solid var(--grafit);
+      }
+      .why__list h3 {
+        font-size: 1.375rem;
+        font-weight: 600;
+      }
+      .why__list p {
+        margin-top: 0.5rem;
+        max-width: 30rem;
+        color: var(--tekst-2);
+      }
+      .team {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: 2rem;
+        margin-top: clamp(2.5rem, 5vw, 4rem);
+      }
+      .team > h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      .team ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+      .team li {
+        display: flex;
+        gap: 1rem;
+      }
+      .avatar {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        background: var(--grafit);
+        color: var(--mieta);
+        font: 700 1.25rem/1 var(--head);
+      }
+      .team strong {
+        display: block;
+      }
+      .team small {
+        display: block;
+        font-size: 0.9375rem;
+        color: var(--morska-ciemna);
+        font-weight: 700;
+      }
+      .team p {
+        margin-top: 0.3rem;
+        color: var(--tekst-2);
+      }
+
+      /* ---------- Kontakt ---------- */
+      .contact {
+        background: var(--bialy);
+      }
+      .contact__in {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+      }
+      .contact .fields {
+        margin-top: 0;
+      }
+
+      /* ---------- Wpisy ---------- */
+      .posts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 3vw, 2.5rem);
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+      .posts img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border: 1px solid var(--linia);
+        border-radius: 14px;
+      }
+      .posts time {
+        display: block;
+        margin-top: 1rem;
+        font-size: 0.9375rem;
+        color: var(--tekst-2);
+      }
+      .posts h3 {
+        margin-top: 0.3rem;
+        font-size: 1.375rem;
+        font-weight: 600;
+      }
+      .posts p {
+        margin-top: 0.5rem;
+        color: var(--tekst-2);
+      }
+
+      /* ---------- Stopka ---------- */
+      .foot {
+        padding-block: 3.5rem 2rem;
+        background: var(--grafit);
+        color: var(--kreda);
+      }
+      .foot__in {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 2rem;
+      }
+      .foot p,
+      .foot__col {
+        margin-top: 1rem;
+        max-width: 22rem;
+        font-size: 0.9375rem;
+        opacity: 0.85;
+      }
+      .foot__col {
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+        font-style: normal;
+      }
+      .foot .foot__bottom {
+        max-width: none;
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(247, 246, 243, 0.2);
+      }
+
+      /* Na szerokim ekranie demo podjeżdża obok drugiego wiersza nagłówka. */
+      @media (min-width: 56.0625rem) {
+        .demo {
+          margin-top: -4.75rem;
+        }
+      }
+      @media (max-width: 56rem) {
+        .hero__grid,
+        .claim__in,
+        .where__grid,
+        .lane,
+        .team,
+        .contact__in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tasks {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-top: 0.75rem;
+        }
+        .task {
+          width: auto;
+          padding: 0.5rem 0.9rem;
+          border: 2px solid var(--linia);
+          border-radius: 999px;
+          background: var(--bialy);
+          font-size: 1.0625rem;
+        }
+        .task::before,
+        .task::after {
+          display: none;
+        }
+        .task[aria-selected='true'] {
+          border-color: var(--grafit);
+          background: var(--grafit);
+          color: var(--kreda);
+        }
+        .hero__cta {
+          display: none;
+        }
+        .sheet {
+          width: 94%;
+        }
+        .result {
+          width: 100%;
+        }
+        .demo__note {
+          margin-left: 0;
+        }
+        .why__list,
+        .team ul {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .posts {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 26rem;
+        }
+        .foot__in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 1.1rem;
+          padding: 0 0 0 2rem;
+        }
+        .steps::before {
+          top: 0.5rem;
+          bottom: 0.9rem;
+          left: 0.4375rem;
+          width: 2px;
+          height: auto;
+        }
+        .steps li::before {
+          top: 0.3rem;
+          left: -2rem;
+        }
+        .steps li:last-child {
+          grid-column: auto;
+        }
+      }
+      @media (max-width: 34rem) {
+        .fields {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .row {
+          grid-template-columns: 5.75rem minmax(0, 1fr);
+        }
+        .top__nav a:not(.btn) {
+          display: none;
+        }
+        .result__foot {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top__in">
+        <a class="logo" href="#" aria-label="Mytome – strona główna">
+          <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+            <circle cx="44" cy="15" r="7" fill="#0E8F86" />
+            <path d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56" fill="none" stroke="#2E3742" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 45 H28" stroke="#0E8F86" stroke-width="8" />
+          </svg>
+          <span><span>my</span>tome</span>
+        </a>
+        <nav class="top__nav" aria-label="Główna">
+          <a href="#wpisy">Wpisy</a>
+          <a class="btn btn--ghost btn--sm" href="#kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <h1>Sztuczna inteligencja<br />po&nbsp;ludzku</h1>
+
+          <div class="hero__grid">
+            <div>
+              <p class="hero__lead">Wdrożymy AI dla Twojej firmy.</p>
+              <p class="hero__say" id="zadania-opis">Budujemy narzędzia AI, które przejmują:</p>
+              <div class="tasks" role="tablist" aria-labelledby="zadania-opis" aria-orientation="vertical">
+                <button class="task" role="tab" id="t-zamowienia" aria-controls="s-zamowienia" aria-selected="true">zamówienia z&nbsp;maila</button>
+                <button class="task" role="tab" id="t-faktury" aria-controls="s-faktury" aria-selected="false" tabindex="-1">faktury i&nbsp;dokumenty</button>
+                <button class="task" role="tab" id="t-oferty" aria-controls="s-oferty" aria-selected="false" tabindex="-1">oferty i&nbsp;wyceny</button>
+                <button class="task" role="tab" id="t-pytania" aria-controls="s-pytania" aria-selected="false" tabindex="-1">pytania klientów</button>
+                <button class="task" role="tab" id="t-raporty" aria-controls="s-raporty" aria-selected="false" tabindex="-1">raporty</button>
+              </div>
+              <p class="hero__cta"><a class="btn" href="#kontakt">Porozmawiajmy</a></p>
+            </div>
+
+            <div class="demo">
+              <div class="scene" role="tabpanel" id="s-zamowienia" aria-labelledby="t-zamowienia">
+                <article class="sheet">
+                  <p class="kind">Mail od klienta</p>
+                  <dl class="sheet__meta">
+                    <div><dt>Od</dt><dd>Marek Wolski, Stolarnia Wolski</dd></div>
+                    <div><dt>Temat</dt><dd>zamówienie na czwartek</dd></div>
+                  </dl>
+                  <p class="sheet__body">Dzień dobry, poproszę to co zwykle, tylko zawiasów tym razem 40 zamiast 20. I&nbsp;jeszcze 5&nbsp;opakowań wkrętów 4×40.</p>
+                  <p class="sheet__body">Odbiór w&nbsp;czwartek rano. Pozdrawiam, Marek</p>
+                </article>
+                <div class="flow" aria-hidden="true"><span></span></div>
+                <article class="result">
+                  <p class="result__bar"><span>Zamówienie w&nbsp;Twoim systemie</span><span data-state>Czeka na zatwierdzenie</span></p>
+                  <dl>
+                    <div class="row"><dt>Klient</dt><dd>Stolarnia Wolski</dd></div>
+                    <div class="row row--check"><dt>Pozycja 1</dt><dd>Prowadnica 450&nbsp;mm, 10&nbsp;par <small>„To co zwykle” odczytane z&nbsp;zamówienia z&nbsp;12&nbsp;listopada. Sprawdź.</small></dd></div>
+                    <div class="row"><dt>Pozycja 2</dt><dd>Zawias puszkowy 35&nbsp;mm, 40&nbsp;szt.</dd></div>
+                    <div class="row"><dt>Pozycja 3</dt><dd>Wkręty 4×40, 5&nbsp;opak.</dd></div>
+                    <div class="row"><dt>Odbiór</dt><dd>czwartek, 10&nbsp;grudnia, rano</dd></div>
+                  </dl>
+                  <div class="result__foot">
+                    <p>Nikt tego nie przepisuje. Ty tylko sprawdzasz.</p>
+                    <button class="btn btn--sm" type="button" data-done="Zatwierdzone">Zatwierdź</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="scene" role="tabpanel" id="s-faktury" aria-labelledby="t-faktury" hidden>
+                <article class="sheet">
+                  <p class="kind">Skan faktury</p>
+                  <dl class="sheet__meta">
+                    <div><dt>Numer</dt><dd>FV/2026/12/0482</dd></div>
+                    <div><dt>Od</dt><dd>Hurtownia Kowal sp.&nbsp;z&nbsp;o.o.</dd></div>
+                  </dl>
+                  <table>
+                    <thead><tr><th>Płyta OSB 18&nbsp;mm, 20&nbsp;szt.</th><th>1&nbsp;240,00</th></tr></thead>
+                    <tbody><tr><td>VAT 23%</td><td>285,20</td></tr></tbody>
+                    <tfoot><tr><td>Do zapłaty w&nbsp;14&nbsp;dni</td><td>1&nbsp;525,20&nbsp;zł</td></tr></tfoot>
+                  </table>
+                </article>
+                <div class="flow" aria-hidden="true"><span></span></div>
+                <article class="result">
+                  <p class="result__bar"><span>Wpis w&nbsp;rejestrze faktur</span><span data-state>Czeka na zatwierdzenie</span></p>
+                  <dl>
+                    <div class="row"><dt>Kontrahent</dt><dd>Hurtownia Kowal sp.&nbsp;z&nbsp;o.o.</dd></div>
+                    <div class="row"><dt>Numer</dt><dd>FV/2026/12/0482</dd></div>
+                    <div class="row"><dt>Netto</dt><dd>1&nbsp;240,00&nbsp;zł</dd></div>
+                    <div class="row"><dt>Brutto</dt><dd>1&nbsp;525,20&nbsp;zł</dd></div>
+                    <div class="row"><dt>Termin</dt><dd>22&nbsp;grudnia 2026</dd></div>
+                    <div class="row row--check"><dt>Kategoria</dt><dd>Materiały <small>Dobrana po poprzednich fakturach od tej hurtowni. Sprawdź.</small></dd></div>
+                  </dl>
+                  <div class="result__foot">
+                    <p>Dane odczytane i&nbsp;wpisane tam, gdzie trzeba.</p>
+                    <button class="btn btn--sm" type="button" data-done="Zatwierdzone">Zatwierdź</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="scene" role="tabpanel" id="s-oferty" aria-labelledby="t-oferty" hidden>
+                <article class="sheet">
+                  <p class="kind">Zapytanie od klienta</p>
+                  <dl class="sheet__meta">
+                    <div><dt>Od</dt><dd>Anna Zielińska</dd></div>
+                    <div><dt>Temat</dt><dd>malowanie biura</dd></div>
+                  </dl>
+                  <p class="sheet__body">Dzień dobry, ile kosztowałoby pomalowanie ścian w&nbsp;biurze, około 120&nbsp;m², na dwa kolory? Zależy nam na styczniu.</p>
+                </article>
+                <div class="flow" aria-hidden="true"><span></span></div>
+                <article class="result">
+                  <p class="result__bar"><span>Szkic oferty</span><span data-state>Czeka na wysłanie</span></p>
+                  <dl>
+                    <div class="row"><dt>Klient</dt><dd>Anna Zielińska</dd></div>
+                    <div class="row"><dt>Malowanie</dt><dd>120&nbsp;m² × 28&nbsp;zł = 3&nbsp;360&nbsp;zł</dd></div>
+                    <div class="row"><dt>Drugi kolor</dt><dd>300&nbsp;zł</dd></div>
+                    <div class="row"><dt>Razem netto</dt><dd>3&nbsp;660&nbsp;zł</dd></div>
+                    <div class="row row--check"><dt>Termin</dt><dd>11–15&nbsp;stycznia <small>Pierwszy wolny tydzień w&nbsp;kalendarzu ekipy. Sprawdź.</small></dd></div>
+                  </dl>
+                  <div class="result__foot">
+                    <p>Gotowy szkic zamiast pustej strony. Ceny z&nbsp;Twojego cennika.</p>
+                    <button class="btn btn--sm" type="button" data-done="Oferta wysłana">Wyślij ofertę</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="scene" role="tabpanel" id="s-pytania" aria-labelledby="t-pytania" hidden>
+                <article class="sheet">
+                  <p class="kind">Pytanie od klienta</p>
+                  <dl class="sheet__meta">
+                    <div><dt>Od</dt><dd>Piotr Nowak</dd></div>
+                    <div><dt>Temat</dt><dd>szare płytki 60×60</dd></div>
+                  </dl>
+                  <p class="sheet__body">Czy macie jeszcze te szare płytki 60×60? I&nbsp;kiedy najwcześniej dowieziecie do Milanówka?</p>
+                </article>
+                <div class="flow" aria-hidden="true"><span></span></div>
+                <article class="result">
+                  <p class="result__bar"><span>Szkic odpowiedzi</span><span data-state>Czeka na wysłanie</span></p>
+                  <dl>
+                    <div class="row row--text"><dt class="sr-only">Treść</dt><dd>Dzień dobry, gres szary 60×60 mamy na stanie: 38&nbsp;m². Do Milanówka dowozimy we wtorki i&nbsp;piątki, najbliższy termin to piątek, 11&nbsp;grudnia. Zarezerwować?</dd></div>
+                    <div class="row"><dt>Stan</dt><dd>z&nbsp;magazynu, dziś 8:00</dd></div>
+                    <div class="row"><dt>Dostawa</dt><dd>z&nbsp;grafiku dostaw</dd></div>
+                  </dl>
+                  <div class="result__foot">
+                    <p>Odpowiedź na pytania, które wracają codziennie.</p>
+                    <button class="btn btn--sm" type="button" data-done="Odpowiedź wysłana">Wyślij odpowiedź</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="scene" role="tabpanel" id="s-raporty" aria-labelledby="t-raporty" hidden>
+                <article class="sheet">
+                  <p class="kind">Dane z&nbsp;trzech miejsc</p>
+                  <ul class="sheet__files sheet__body">
+                    <li>Arkusz sprzedaży <span>148 wierszy</span></li>
+                    <li>Stany magazynowe <span>312 pozycji</span></li>
+                    <li>Skrzynka zamówień <span>64 maile</span></li>
+                  </ul>
+                </article>
+                <div class="flow" aria-hidden="true"><span></span></div>
+                <article class="result">
+                  <p class="result__bar"><span>Raport tygodniowy</span><span>poniedziałek, 7:00</span></p>
+                  <dl>
+                    <div class="row"><dt>Sprzedaż</dt><dd>48&nbsp;200&nbsp;zł <small>o&nbsp;6% więcej niż tydzień wcześniej</small></dd></div>
+                    <div class="row"><dt>Czekają</dt><dd>3&nbsp;zamówienia <small>dłużej niż dwa dni</small></dd></div>
+                    <div class="row row--check"><dt>Kończy się</dt><dd>Zawias puszkowy 35&nbsp;mm <small>Zostało 60&nbsp;szt., przy obecnej sprzedaży na 9&nbsp;dni.</small></dd></div>
+                  </dl>
+                  <div class="result__foot">
+                    <p>Zestawienie robi się samo i&nbsp;czeka w&nbsp;skrzynce w&nbsp;poniedziałek rano.</p>
+                  </div>
+                </article>
+              </div>
+
+              <p class="demo__note">To przykład. Każde narzędzie budujemy pod jedną firmę i&nbsp;jej sposób pracy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="claim" aria-label="Jak pracujemy">
+        <div class="wrap claim__in">
+          <p class="claim__big">Nie sprzedajemy gotowych programów.</p>
+          <p class="claim__rest">Każde narzędzie budujemy <strong>indywidualnie</strong>, pod&nbsp;jedną firmę i&nbsp;jej sposób pracy.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="dane" aria-labelledby="dane-h">
+        <div class="wrap where__grid">
+          <div>
+            <h2 id="dane-h">AI w&nbsp;chmurze albo lokalnie u&nbsp;Ciebie</h2>
+            <p class="sec__lead">Ty decydujesz, dokąd trafiają dane Twojej firmy.</p>
+            <div class="switch" role="group" aria-label="Gdzie działa AI">
+              <button type="button" aria-pressed="true" data-where="chmura">W chmurze</button>
+              <button type="button" aria-pressed="false" data-where="lokalnie">Lokalnie</button>
+            </div>
+            <div aria-live="polite">
+              <p class="where__text" data-where-text="chmura">Dane są przesyłane do modelu AI w&nbsp;chmurze i&nbsp;wracają z&nbsp;gotowym wynikiem. Szybki start, bez własnego sprzętu.</p>
+              <p class="where__text" data-where-text="lokalnie" hidden>AI działa na serwerze u&nbsp;Ciebie. Dane nie opuszczają firmy.</p>
+            </div>
+          </div>
+          <div class="where__panel" aria-hidden="true">
+            <svg class="where__art" viewBox="0 0 320 170" data-where-art="chmura">
+              <path class="tor" d="M70 76 C70 14 180 0 232 58" />
+              <path d="M24 150 H116" />
+              <path d="M36 150 V92 a6 6 0 0 1 6 -6 h56 a6 6 0 0 1 6 6 V150" />
+              <rect x="50" y="100" width="12" height="12" rx="2" />
+              <rect x="78" y="100" width="12" height="12" rx="2" />
+              <rect x="50" y="124" width="12" height="12" rx="2" />
+              <rect x="78" y="124" width="12" height="12" rx="2" />
+              <path d="M230 92 a21 21 0 0 1 -3 -41.8 a28 28 0 0 1 54 -6 a20 20 0 0 1 4 47.8 z" />
+              <text x="256" y="78" text-anchor="middle">AI</text>
+              <circle class="kropka kropka--ruch" r="8">
+                <animateMotion dur="4s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1;1;0;0" keyTimes="0;0.4;0.5;0.9;1" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1" path="M70 76 C70 14 180 0 232 58" />
+              </circle>
+              <circle class="kropka kropka--stala" cx="151" cy="19" r="8" />
+            </svg>
+            <svg class="where__art" viewBox="0 0 320 170" data-where-art="lokalnie" hidden>
+              <path class="mur" d="M72 22 H248 a20 20 0 0 1 20 20 V142 a20 20 0 0 1 -20 20 H72 a20 20 0 0 1 -20 -20 V42 a20 20 0 0 1 20 -20 z" />
+              <path class="tor" d="M118 76 C118 38 218 38 218 84" />
+              <path d="M72 150 H164" />
+              <path d="M84 150 V92 a6 6 0 0 1 6 -6 h56 a6 6 0 0 1 6 6 V150" />
+              <rect x="98" y="100" width="12" height="12" rx="2" />
+              <rect x="126" y="100" width="12" height="12" rx="2" />
+              <rect x="98" y="124" width="12" height="12" rx="2" />
+              <rect x="126" y="124" width="12" height="12" rx="2" />
+              <rect x="196" y="98" width="44" height="44" rx="9" />
+              <text x="218" y="126" text-anchor="middle">AI</text>
+              <circle class="kropka kropka--ruch" r="8">
+                <animateMotion dur="4s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1;1;0;0" keyTimes="0;0.4;0.5;0.9;1" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1" path="M118 76 C118 38 218 38 218 84" />
+              </circle>
+              <circle class="kropka kropka--stala" cx="168" cy="48" r="8" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="need" aria-labelledby="potrzeba-h">
+        <div class="wrap">
+          <div class="need__in" data-form>
+            <h2 class="sr-only" id="potrzeba-h">Opisz swój problem</h2>
+            <p class="need__ask"><label for="potrzeba">Jaki problem mamy rozwiązać?</label></p>
+            <p class="sec__lead">Opisz go w&nbsp;jednym zdaniu. Odezwiemy się z&nbsp;pomysłem.</p>
+            <div class="bar">
+              <input id="potrzeba" type="text" maxlength="500" autocomplete="off" enterkeyhint="next" placeholder="np. ręcznie przepisujemy zamówienia z maili" data-need />
+              <button type="button" aria-label="Dalej" data-need-next>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+            <div class="need__more" data-need-more hidden>
+              <p>Gdzie mamy się odezwać?</p>
+              <div class="fields">
+                <div class="field"><label for="p-imie">Imię</label><input id="p-imie" type="text" autocomplete="given-name" data-required /></div>
+                <div class="field"><label for="p-firma">Nazwa firmy</label><input id="p-firma" type="text" autocomplete="organization" data-required /></div>
+                <div class="field"><label for="p-email">E-mail</label><input id="p-email" type="email" autocomplete="email" data-required /></div>
+                <div class="field"><label for="p-telefon">Telefon <span>(opcjonalnie)</span></label><input id="p-telefon" type="tel" autocomplete="tel" /></div>
+              </div>
+              <div class="check">
+                <input id="p-zgoda" type="checkbox" data-required />
+                <label for="p-zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. Szczegóły w&nbsp;<a href="#">polityce prywatności</a>.</label>
+              </div>
+              <div class="send">
+                <button class="btn" type="button" data-send>Wyślij</button>
+                <p role="alert" data-error hidden>Uzupełnij zaznaczone pola.</p>
+              </div>
+            </div>
+            <p class="thanks" tabindex="-1" data-thanks hidden>Wysłane. Odezwiemy się z&nbsp;pomysłem.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec how" id="jak-dzialamy" aria-labelledby="jak-h">
+        <div class="wrap">
+          <h2 id="jak-h">Jak działamy</h2>
+          <div class="lanes">
+            <div class="lane">
+              <h3>Wiesz, co chcesz zmienić?</h3>
+              <ol class="steps">
+                <li>Wdrażamy to.</li>
+              </ol>
+            </div>
+            <div class="lane">
+              <h3>Nie masz pomysłu?</h3>
+              <ol class="steps">
+                <li>Robimy audyt.</li>
+                <li>Znajdujemy rozwiązanie.</li>
+                <li>Wdrażamy je.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="dlaczego" aria-labelledby="dlaczego-h">
+        <div class="wrap">
+          <h2 id="dlaczego-h">Dlaczego Mytome</h2>
+          <ul class="why__list">
+            <li>
+              <h3>Indywidualne podejście</h3>
+              <p>Zaczynamy od rozmowy z&nbsp;ludźmi, którzy tę pracę wykonują. Nie mamy gotowego produktu do sprzedania.</p>
+            </li>
+            <li>
+              <h3>Lokalne wsparcie</h3>
+              <p>Działamy z&nbsp;Grodziska Mazowieckiego. Możemy przyjechać i&nbsp;usiąść z&nbsp;Twoim zespołem.</p>
+            </li>
+            <li>
+              <h3>Polskie rozwiązania dla polskich firm</h3>
+              <p>Narzędzie, umowa i&nbsp;wsparcie po polsku, na polskich dokumentach.</p>
+            </li>
+            <li>
+              <h3>Wsparcie po wdrożeniu</h3>
+              <p>Po starcie nie znikamy. Poprawiamy i&nbsp;dostrajamy narzędzie, kiedy już z&nbsp;niego korzystasz.</p>
+            </li>
+          </ul>
+
+          <div class="team">
+            <h3>Kto za tym stoi</h3>
+            <ul>
+              <li>
+                <span class="avatar" aria-hidden="true">MK</span>
+                <div>
+                  <strong>Maksymilian Kałamański</strong>
+                  <small>Sprzedaż i&nbsp;opieka nad klientem</small>
+                  <p>To z&nbsp;nim rozmawiasz od pierwszego kontaktu.</p>
+                </div>
+              </li>
+              <li>
+                <span class="avatar" aria-hidden="true">AK</span>
+                <div>
+                  <strong>Antoni Krasnodębski</strong>
+                  <small>Backend i&nbsp;wdrożenia</small>
+                  <p>Buduje narzędzie i&nbsp;uruchamia je w&nbsp;Twojej firmie.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec contact" id="kontakt" aria-labelledby="kontakt-h">
+        <div class="wrap contact__in">
+          <div>
+            <h2 id="kontakt-h">Porozmawiajmy</h2>
+            <p class="sec__lead">Opowiedz, co zabiera czas w&nbsp;Twojej firmie. Powiemy, co da się z&nbsp;tym zrobić.</p>
+          </div>
+          <div data-form>
+            <div data-need-more>
+              <div class="fields">
+                <div class="field"><label for="imie">Imię</label><input id="imie" type="text" autocomplete="given-name" data-required /></div>
+                <div class="field"><label for="firma">Nazwa firmy</label><input id="firma" type="text" autocomplete="organization" data-required /></div>
+                <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" data-required /></div>
+                <div class="field"><label for="telefon">Telefon <span>(opcjonalnie)</span></label><input id="telefon" type="tel" autocomplete="tel" /></div>
+                <div class="field field--wide"><label for="wiadomosc">Wiadomość <span>(opcjonalnie)</span></label><textarea id="wiadomosc" rows="4"></textarea></div>
+              </div>
+              <div class="check">
+                <input id="zgoda" type="checkbox" data-required />
+                <label for="zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. Szczegóły w&nbsp;<a href="#">polityce prywatności</a>.</label>
+              </div>
+              <div class="send">
+                <button class="btn" type="button" data-send>Wyślij</button>
+                <p role="alert" data-error hidden>Uzupełnij zaznaczone pola.</p>
+              </div>
+            </div>
+            <p class="thanks" tabindex="-1" data-thanks hidden>Wysłane. Dziękujemy, odezwiemy się.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="wpisy" aria-labelledby="wpisy-h">
+        <div class="wrap">
+          <h2 id="wpisy-h">Nasze wpisy</h2>
+          <p class="sec__lead">To samo, co publikujemy w&nbsp;mediach społecznościowych. Bez żargonu.</p>
+          <ul class="posts">
+            <li>
+              <img src="grafiki/01-czesc-tu-mytome.webp" width="540" height="540" loading="lazy" alt="Cześć, tu Mytome. Budujemy narzędzia AI dla małych i średnich firm. Każde indywidualnie." />
+              <time datetime="2026-12-10">10 grudnia 2026</time>
+              <h3>Cześć, tu Mytome</h3>
+              <p>Jest nas dwóch: Maks i&nbsp;Antek. Działamy z&nbsp;Grodziska Mazowieckiego.</p>
+            </li>
+            <li>
+              <img src="grafiki/02-piec-zadan.webp" width="540" height="540" loading="lazy" alt="5 zadań, które AI zdejmie z Twojego zespołu: zamówienia z maila, faktury i dokumenty, oferty i wyceny, pytania klientów, raporty." />
+              <time datetime="2026-12-15">15 grudnia 2026</time>
+              <h3>5 zadań, które AI może zdjąć z&nbsp;zespołu</h3>
+              <p>To nie znaczy, że AI zrobi wszystko. Zrobi to, co powtarzalne.</p>
+            </li>
+            <li>
+              <img src="grafiki/03-chmura-czy-lokalnie.webp" width="540" height="540" loading="lazy" alt="AI w chmurze albo lokalnie u Ciebie. Ty decydujesz, dokąd trafiają dane Twojej firmy." />
+              <time datetime="2026-12-17">17 grudnia 2026</time>
+              <h3>Chmura czy lokalnie</h3>
+              <p>Gdzie trafiają dane Twojej firmy, kiedy pracuje na nich AI? To zależy od Ciebie.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__in">
+          <div>
+            <span class="logo logo--neg">
+              <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+                <circle cx="44" cy="15" r="7" fill="#4FD1C5" />
+                <path d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56" fill="none" stroke="#F7F6F3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 45 H28" stroke="#4FD1C5" stroke-width="8" />
+              </svg>
+              <span><span>my</span>tome</span>
+            </span>
+            <p>Wdrożenia AI i&nbsp;automatyzacja procesów dla małych i&nbsp;średnich firm w&nbsp;Polsce.</p>
+          </div>
+          <address class="foot__col"><span>[dane firmy]</span><span>[e-mail]</span></address>
+          <div class="foot__col"><a href="#wpisy">Wpisy</a><a href="#">Polityka prywatności</a></div>
+        </div>
+        <p class="foot__bottom">© 2026 Mytome. Sztuczna inteligencja po ludzku.</p>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        // Lista zadań w hero działa jak zakładki: wybór podmienia scenę i odtwarza ją od początku.
+        const tabs = [...document.querySelectorAll('.task')];
+        const scenes = [...document.querySelectorAll('.scene')];
+        const play = (scene) => {
+          scene.classList.remove('is-playing');
+          void scene.offsetWidth;
+          scene.classList.add('is-playing');
+        };
+        const reset = (scene) => {
+          const button = scene.querySelector('[data-done]');
+          const state = scene.querySelector('[data-state]');
+          if (!button) return;
+          button.textContent = button.dataset.label ?? button.textContent;
+          button.classList.remove('is-done');
+          button.removeAttribute('aria-disabled');
+          if (state) state.textContent = state.dataset.label ?? state.textContent;
+        };
+        const select = (tab, focus) => {
+          tabs.forEach((item) => {
+            const on = item === tab;
+            item.setAttribute('aria-selected', String(on));
+            item.tabIndex = on ? 0 : -1;
+          });
+          scenes.forEach((scene) => {
+            scene.hidden = scene.id !== tab.getAttribute('aria-controls');
+            if (!scene.hidden) {
+              reset(scene);
+              play(scene);
+            }
+          });
+          if (focus) tab.focus();
+        };
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => select(tab));
+          tab.addEventListener('keydown', (event) => {
+            const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+            if (!step) return;
+            event.preventDefault();
+            select(tabs[(index + step + tabs.length) % tabs.length], true);
+          });
+        });
+        document.querySelectorAll('[data-done]').forEach((button) => {
+          const state = button.closest('.result').querySelector('[data-state]');
+          button.dataset.label = button.textContent;
+          if (state) state.dataset.label = state.textContent;
+          button.addEventListener('click', () => {
+            if (button.classList.contains('is-done')) return;
+            button.textContent = button.dataset.done;
+            button.classList.add('is-done');
+            button.setAttribute('aria-disabled', 'true');
+            if (state) state.textContent = button.dataset.done;
+          });
+        });
+        play(scenes[0]);
+
+        // Chmura albo lokalnie: przełącznik podmienia rysunek i opis.
+        const options = [...document.querySelectorAll('[data-where]')];
+        options.forEach((option) =>
+          option.addEventListener('click', () => {
+            const value = option.dataset.where;
+            options.forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
+            document.querySelectorAll('[data-where-text]').forEach((el) => (el.hidden = el.dataset.whereText !== value));
+            // Rysunki to SVG, a te nie mają właściwości .hidden, więc przełączamy sam atrybut.
+            document.querySelectorAll('[data-where-art]').forEach((el) => el.toggleAttribute('hidden', el.dataset.whereArt !== value));
+          }),
+        );
+
+        // Formularze w szkicu niczego nie wysyłają: sprawdzają pola i pokazują potwierdzenie.
+        document.querySelectorAll('[data-form]').forEach((form) => {
+          const need = form.querySelector('[data-need]');
+          const more = form.querySelector('[data-need-more]');
+          const error = form.querySelector('[data-error]');
+          const thanks = form.querySelector('[data-thanks]');
+          if (need) {
+            const open = () => {
+              if (!need.value.trim()) return need.focus();
+              more.hidden = false;
+              more.querySelector('input').focus();
+            };
+            form.querySelector('[data-need-next]').addEventListener('click', open);
+            need.addEventListener('keydown', (event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                open();
+              }
+            });
+          }
+          form.querySelector('[data-send]').addEventListener('click', () => {
+            const missing = [...form.querySelectorAll('[data-required]')].filter((field) =>
+              field.type === 'checkbox' ? !field.checked : !field.value.trim(),
+            );
+            form.querySelectorAll('[data-required]').forEach((field) => field.removeAttribute('aria-invalid'));
+            missing.forEach((field) => field.setAttribute('aria-invalid', 'true'));
+            error.hidden = missing.length === 0;
+            if (missing.length) return missing[0].focus();
+            more.hidden = true;
+            const bar = form.querySelector('.bar');
+            if (bar) bar.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

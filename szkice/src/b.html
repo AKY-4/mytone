@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mytome – szkic B</title>
+    <style>
+      /* Brygada 1918: polski krój z 1928 roku, odtworzony cyfrowo w 2018. Niesie nagłówki i duże zdania. */
+      @font-face {
+        font-family: 'Brygada 1918';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/brygada-1918-latin-wght-normal.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Brygada 1918';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/brygada-1918-latin-ext-wght-normal.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Brygada 1918';
+        font-style: italic;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/brygada-1918-latin-wght-italic.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Brygada 1918';
+        font-style: italic;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url(fonts/brygada-1918-latin-ext-wght-italic.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 200 1000;
+        font-display: swap;
+        src: url(fonts/nunito-latin-wght-normal.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+          U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Nunito';
+        font-weight: 200 1000;
+        font-display: swap;
+        src: url(fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      :root {
+        --mieta: #4fd1c5;
+        --grafit: #2e3742;
+        --bialy: #fff;
+        --morska-ciemna: #0b7a72;
+        --tekst-2: #56616d;
+        --linia: #dfe3e6;
+        --ramka-pola: #7a8490;
+        --blad: #a83e2e;
+        --szeryf: 'Brygada 1918', Georgia, 'Times New Roman', serif;
+        --body: 'Nunito', Arial, sans-serif;
+        --odstep: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bialy);
+        color: var(--grafit);
+        font: 400 1.0625rem/1.6 var(--body);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd {
+        margin: 0;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--szeryf);
+        font-weight: 600;
+        line-height: 1.1;
+      }
+      p {
+        text-wrap: pretty;
+      }
+      svg,
+      img {
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--grafit);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .wrap {
+        width: min(100% - 2.5rem, 72rem);
+        margin-inline: auto;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.25rem;
+        padding: 0.75rem 1.75rem;
+        border: 2px solid var(--grafit);
+        border-radius: 4px;
+        background: var(--grafit);
+        color: #fff;
+        font: 700 1.0625rem/1.2 var(--body);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: transparent;
+        color: var(--grafit);
+      }
+      .btn--line {
+        min-height: 2.5rem;
+        padding: 0.4rem 1rem;
+        background: transparent;
+        color: var(--grafit);
+      }
+      .btn--line:hover {
+        background: var(--grafit);
+        color: #fff;
+      }
+      .btn--mieta {
+        border-color: var(--mieta);
+        background: var(--mieta);
+        color: var(--grafit);
+      }
+      .btn--mieta:hover {
+        background: transparent;
+        color: var(--mieta);
+      }
+
+      /* Skreślony żargon: tak to brzmi w ofertach. Obok zawsze stoi wersja po ludzku. */
+      .zargon {
+        color: var(--tekst-2);
+        line-height: 1.45;
+      }
+      .zargon s {
+        text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 0.085em;
+      }
+
+      /* ---------- Hero: pole mięty, jedno tłumaczenie na żywo ---------- */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: min(100vh, 58rem);
+        min-height: min(100svh, 58rem);
+        background: var(--mieta);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1.5rem;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font: 700 1.6rem/1 var(--body);
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+      .top__nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-weight: 700;
+      }
+      .hero__in {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: clamp(2.5rem, 6vw, 5rem);
+        padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem);
+      }
+      .hero h1 {
+        font-size: clamp(2.9rem, 0.6rem + 10.4vw, 9.75rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+      }
+      .hero__tlum {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(1.5rem, 5vw, 5rem);
+        align-items: start;
+      }
+      .hero .zargon {
+        max-width: 26rem;
+        color: color-mix(in srgb, var(--grafit) 82%, var(--mieta));
+      }
+      .hero__ludzku {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem 2rem;
+      }
+      .hero__ludzku p {
+        font: 600 clamp(1.6rem, 1.1rem + 2vw, 2.75rem) / 1.1 var(--szeryf);
+        letter-spacing: -0.01em;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero .zargon s {
+          animation: skresl 1.3s 0.7s cubic-bezier(0.6, 0, 0.3, 1) both;
+        }
+        .hero__ludzku {
+          animation: wejdz 0.6s 2s ease both;
+        }
+      }
+      @keyframes skresl {
+        from { background-size: 0% 0.085em; }
+        to { background-size: 100% 0.085em; }
+      }
+      @keyframes wejdz {
+        from { opacity: 0; transform: translateY(0.5rem); }
+        to { opacity: 1; transform: none; }
+      }
+
+      /* ---------- Układ sekcji: tytuł na marginesie, treść w szerokiej kolumnie ---------- */
+      .sec {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+        grid-template-rows: auto 1fr;
+        gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+        padding-block: clamp(2rem, 4vw, 3rem) var(--odstep);
+        border-top: 2px solid var(--grafit);
+      }
+      /* Sekcja zaraz pod kolorowym polem nie potrzebuje linii: granicę wyznacza samo pole. */
+      .sec--pierwsza {
+        border-top: 0;
+        padding-top: var(--odstep);
+      }
+      .sec > h2 {
+        font-size: 1.5rem;
+      }
+      .sec > h2 + p {
+        grid-column: 1;
+        margin-top: -0.75rem;
+        color: var(--tekst-2);
+      }
+      .sec__body {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+      .intro {
+        padding-block: var(--odstep);
+      }
+
+      /* ---------- W czym pomagamy: słownik „z ofert na ludzki” ---------- */
+      .slownik__head,
+      .haslo {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+        gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+      }
+      .slownik__head {
+        padding-bottom: 0.75rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+      }
+      .haslo {
+        align-items: baseline;
+        padding-block: 1.5rem;
+        border-top: 1px solid var(--linia);
+      }
+      .haslo:last-child {
+        padding-bottom: 0;
+      }
+      .haslo h3 {
+        font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem);
+        letter-spacing: -0.015em;
+      }
+      .haslo div p {
+        margin-top: 0.4rem;
+        font-size: 1.1875rem;
+      }
+
+      .teza {
+        max-width: 56rem;
+        font: 600 clamp(2.1rem, 1.1rem + 4.2vw, 4.75rem) / 1 var(--szeryf);
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      .teza + p {
+        max-width: 34rem;
+        margin-top: 1.5rem;
+        font-size: 1.375rem;
+        line-height: 1.45;
+      }
+
+      /* ---------- Chmura albo lokalnie: dwa hasła słownikowe ---------- */
+      .hasla {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 1.5rem clamp(1.25rem, 3vw, 3rem);
+      }
+      .hasla dt {
+        font: 600 clamp(1.75rem, 1.1rem + 2.4vw, 3rem) / 1.1 var(--szeryf);
+        letter-spacing: -0.015em;
+      }
+      .hasla dt i {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 1.125rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--tekst-2);
+      }
+      .hasla dd {
+        margin-top: 0.9rem;
+        max-width: 24rem;
+        font-size: 1.1875rem;
+      }
+      .hasla__albo {
+        padding-top: 0.6rem;
+        font: italic 400 1.5rem/1.1 var(--szeryf);
+        color: var(--tekst-2);
+      }
+      .sec__nad {
+        margin-bottom: 2.25rem;
+        font-size: 1.375rem;
+        line-height: 1.4;
+      }
+
+      /* ---------- Jaki problem mamy rozwiązać: jedno zdanie na ciemnym polu ---------- */
+      .need {
+        background: var(--grafit);
+        color: #fff;
+      }
+      .need :focus-visible {
+        outline-color: var(--mieta);
+      }
+      .need__in {
+        padding-block: var(--odstep);
+      }
+      .need__ask {
+        font: 600 clamp(2.1rem, 1.1rem + 4.2vw, 4.75rem) / 1 var(--szeryf);
+        letter-spacing: -0.025em;
+      }
+      .need__hint {
+        margin-top: 1rem;
+        font-size: 1.1875rem;
+        opacity: 0.85;
+      }
+      .need__line {
+        display: flex;
+        align-items: flex-end;
+        gap: 1.25rem;
+        margin-top: 2.5rem;
+        max-width: 56rem;
+      }
+      .need__line textarea {
+        flex: 1;
+        min-width: 0;
+        padding: 0 0 0.5rem;
+        border: 0;
+        border-bottom: 3px solid var(--mieta);
+        border-radius: 0;
+        background: none;
+        font: italic 400 clamp(1.4rem, 1rem + 1.6vw, 2.25rem) / 1.25 var(--szeryf);
+        resize: none;
+        field-sizing: content;
+      }
+      .need__line textarea:focus-visible {
+        outline: none;
+        border-bottom-color: #fff;
+      }
+      .need__line textarea::placeholder {
+        color: #b6c0ca;
+        opacity: 1;
+      }
+      .need__more {
+        max-width: 56rem;
+        margin-top: 2.5rem;
+      }
+      .need__more > p:first-child {
+        font: 600 1.5rem/1.1 var(--szeryf);
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+        margin-top: 1rem;
+      }
+      .field--wide {
+        grid-column: 1 / -1;
+      }
+      .field label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+      }
+      .field label span {
+        font-weight: 400;
+      }
+      .field input,
+      .field textarea {
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.6rem 0.85rem;
+        border: 2px solid var(--grafit);
+        border-radius: 4px;
+        background: var(--bialy);
+        color: var(--grafit);
+      }
+      .field [aria-invalid='true'] {
+        border-color: var(--blad);
+        box-shadow: 0 0 0 2px var(--blad);
+      }
+      .check {
+        display: flex;
+        gap: 0.7rem;
+        margin-top: 1rem;
+        font-size: 0.9375rem;
+      }
+      .check input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.15rem;
+        accent-color: var(--grafit);
+      }
+      .need .check input {
+        accent-color: var(--mieta);
+      }
+      .send {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.25rem;
+        font-weight: 700;
+      }
+      .thanks {
+        margin-top: 2rem;
+        font: 600 1.75rem/1.2 var(--szeryf);
+      }
+
+      /* ---------- Jak działamy: rozmowa, zapisana jak dialog w polskiej książce ---------- */
+      .dialog {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+        font: 400 clamp(1.6rem, 1.1rem + 1.7vw, 2.4rem) / 1.15 var(--szeryf);
+        letter-spacing: -0.015em;
+      }
+      .dialog p {
+        padding-left: 1.15em;
+        text-indent: -1.15em;
+      }
+      .dialog p:first-child {
+        font-style: italic;
+        color: var(--tekst-2);
+      }
+      .dialog p + p {
+        margin-top: 0.5em;
+        font-weight: 700;
+      }
+
+      /* ---------- Dlaczego Mytome ---------- */
+      .why {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+      }
+      .why h3 {
+        font-size: 1.75rem;
+        letter-spacing: -0.01em;
+      }
+      .why p {
+        margin-top: 0.5rem;
+        max-width: 26rem;
+      }
+      .team {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem clamp(1.5rem, 4vw, 4rem);
+      }
+      .team li {
+        display: flex;
+        gap: 1.1rem;
+      }
+      .avatar {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 50%;
+        background: var(--mieta);
+        font: 600 1.5rem/1 var(--szeryf);
+      }
+      .team h3 {
+        font-size: 1.5rem;
+      }
+      .team small {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: var(--morska-ciemna);
+      }
+      .team p {
+        margin-top: 0.4rem;
+      }
+
+      /* ---------- Kontakt: drugie pole mięty ---------- */
+      .contact {
+        background: var(--mieta);
+      }
+      .contact__in {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 2rem clamp(1.5rem, 5vw, 5rem);
+        padding-block: var(--odstep);
+      }
+      .contact h2 {
+        font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6rem);
+        font-weight: 700;
+        line-height: 0.92;
+        letter-spacing: -0.03em;
+        grid-column: 1 / -1;
+      }
+      .contact h2 + p {
+        max-width: 24rem;
+        font-size: 1.1875rem;
+      }
+      .contact .fields {
+        margin-top: 0;
+      }
+
+      /* ---------- Wpisy ---------- */
+      .posts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem clamp(1rem, 2.5vw, 2rem);
+      }
+      .posts img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border: 1px solid var(--linia);
+      }
+      .posts time {
+        display: block;
+        margin-top: 0.9rem;
+        font-size: 0.9375rem;
+        color: var(--tekst-2);
+      }
+      .posts h3 {
+        margin-top: 0.3rem;
+        font-size: 1.5rem;
+      }
+      .posts p {
+        margin-top: 0.5rem;
+      }
+
+      /* ---------- Stopka ---------- */
+      .foot {
+        padding-block: 3.5rem 2rem;
+        background: var(--grafit);
+        color: #fff;
+      }
+      .foot :focus-visible {
+        outline-color: var(--mieta);
+      }
+      .foot__in {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 2rem;
+      }
+      .foot__about {
+        margin-top: 1rem;
+        max-width: 22rem;
+      }
+      .foot__col {
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+        font-style: normal;
+      }
+      .foot__bottom {
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        font-size: 0.9375rem;
+      }
+
+      @media (max-width: 54rem) {
+        .hero__tlum,
+        .sec,
+        .contact__in,
+        .dialog,
+        .foot__in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sec > h2 + p,
+        .sec__body {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        .sec > h2 + p {
+          margin-top: -1rem;
+        }
+        .slownik__head {
+          display: none;
+        }
+        .haslo {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hasla {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hasla__albo {
+          padding-top: 0;
+        }
+        .posts {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 24rem;
+        }
+      }
+      @media (max-width: 34rem) {
+        .fields,
+        .why,
+        .team {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .top__nav a:not(.btn) {
+          display: none;
+        }
+        .need__line {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .need__line .btn {
+          align-self: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <header class="wrap top">
+        <a class="logo" href="#" aria-label="Mytome – strona główna">
+          <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+            <circle cx="44" cy="15" r="7" fill="#fff" />
+            <path d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56" fill="none" stroke="#2E3742" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 45 H28" stroke="#fff" stroke-width="8" />
+          </svg>
+          <span>mytome</span>
+        </a>
+        <nav class="top__nav" aria-label="Główna">
+          <a href="#wpisy">Wpisy</a>
+          <a class="btn btn--line" href="#kontakt">Kontakt</a>
+        </nav>
+      </header>
+
+      <div class="wrap hero__in">
+        <h1>Sztuczna inteligencja po&nbsp;ludzku</h1>
+        <div class="hero__tlum">
+          <p class="zargon"><span class="sr-only">Inni piszą: </span><s>Kompleksowe wdrożenia rozwiązań generatywnej sztucznej inteligencji klasy enterprise dla sektora MŚP.</s></p>
+          <div class="hero__ludzku">
+            <p><span class="sr-only">My mówimy: </span>Wdrożymy AI dla Twojej firmy.</p>
+            <a class="btn" href="#kontakt">Porozmawiajmy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="wrap">
+        <section class="sec sec--pierwsza" id="pomagamy" aria-labelledby="pomagamy-h">
+          <h2 id="pomagamy-h">W czym pomagamy</h2>
+          <p>Budujemy narzędzia AI, które przejmują powtarzalną pracę.</p>
+          <div class="sec__body">
+            <p class="slownik__head" aria-hidden="true"><span>W ofertach</span><span>Po ludzku</span></p>
+            <ul>
+              <li class="haslo">
+                <p class="zargon"><span class="sr-only">W ofertach: </span><s>ekstrakcja danych z&nbsp;korespondencji przychodzącej</s></p>
+                <div>
+                  <h3>Zamówienia z&nbsp;maila</h3>
+                  <p>Trafiają do systemu bez przepisywania.</p>
+                </div>
+              </li>
+              <li class="haslo">
+                <p class="zargon"><span class="sr-only">W ofertach: </span><s>inteligentne przetwarzanie dokumentów</s></p>
+                <div>
+                  <h3>Faktury i&nbsp;dokumenty</h3>
+                  <p>Dane odczytane i&nbsp;wpisane tam, gdzie trzeba.</p>
+                </div>
+              </li>
+              <li class="haslo">
+                <p class="zargon"><span class="sr-only">W ofertach: </span><s>generatywne wsparcie procesu ofertowania</s></p>
+                <div>
+                  <h3>Oferty i&nbsp;wyceny</h3>
+                  <p>Gotowy szkic zamiast pustej strony.</p>
+                </div>
+              </li>
+              <li class="haslo">
+                <p class="zargon"><span class="sr-only">W ofertach: </span><s>konwersacyjny agent obsługi klienta</s></p>
+                <div>
+                  <h3>Pytania klientów</h3>
+                  <p>Odpowiedź na te, które wracają codziennie.</p>
+                </div>
+              </li>
+              <li class="haslo">
+                <p class="zargon"><span class="sr-only">W ofertach: </span><s>zautomatyzowane raportowanie zarządcze</s></p>
+                <div>
+                  <h3>Raporty</h3>
+                  <p>Zestawienie robi się samo.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="intro" aria-label="Jak pracujemy">
+          <p class="teza">Nie sprzedajemy gotowych programów.</p>
+          <p>Każde narzędzie budujemy indywidualnie, pod&nbsp;jedną firmę i&nbsp;jej sposób pracy.</p>
+        </section>
+
+        <section class="sec" id="dane" aria-labelledby="dane-h">
+          <h2 id="dane-h">AI w&nbsp;chmurze albo lokalnie u&nbsp;Ciebie</h2>
+          <div class="sec__body">
+            <p class="sec__nad">Ty decydujesz, dokąd trafiają dane Twojej firmy.</p>
+            <dl class="hasla">
+              <div>
+                <dt>w chmurze <i>ang. cloud</i></dt>
+                <dd>Dane są przesyłane do modelu AI w&nbsp;chmurze i&nbsp;wracają z&nbsp;gotowym wynikiem. Szybki start, bez własnego sprzętu.</dd>
+              </div>
+              <p class="hasla__albo" aria-hidden="true">albo</p>
+              <div>
+                <dt>lokalnie <i>ang. on-premise</i></dt>
+                <dd>AI działa na serwerze u&nbsp;Ciebie. Dane nie opuszczają firmy.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section class="need" aria-labelledby="potrzeba-h">
+        <div class="wrap need__in" data-form>
+          <h2 class="need__ask" id="potrzeba-h"><label for="potrzeba">Jaki problem mamy rozwiązać?</label></h2>
+          <p class="need__hint">Opisz go w&nbsp;jednym zdaniu. Odezwiemy się z&nbsp;pomysłem.</p>
+          <div class="need__line" data-bar>
+            <textarea id="potrzeba" rows="1" maxlength="500" autocomplete="off" enterkeyhint="next" placeholder="np. ręcznie przepisujemy zamówienia z maili" data-need></textarea>
+            <button class="btn btn--mieta" type="button" data-need-next>Dalej</button>
+          </div>
+          <div class="need__more" data-need-more hidden>
+            <p>Gdzie mamy się odezwać?</p>
+            <div class="fields">
+              <div class="field"><label for="p-imie">Imię</label><input id="p-imie" type="text" autocomplete="given-name" data-required /></div>
+              <div class="field"><label for="p-firma">Nazwa firmy</label><input id="p-firma" type="text" autocomplete="organization" data-required /></div>
+              <div class="field"><label for="p-email">E-mail</label><input id="p-email" type="email" autocomplete="email" data-required /></div>
+              <div class="field"><label for="p-telefon">Telefon <span>(opcjonalnie)</span></label><input id="p-telefon" type="tel" autocomplete="tel" /></div>
+            </div>
+            <div class="check">
+              <input id="p-zgoda" type="checkbox" data-required />
+              <label for="p-zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. Szczegóły w&nbsp;<a href="#">polityce prywatności</a>.</label>
+            </div>
+            <div class="send">
+              <button class="btn btn--mieta" type="button" data-send>Wyślij</button>
+              <p role="alert" data-error hidden>Uzupełnij zaznaczone pola.</p>
+            </div>
+          </div>
+          <p class="thanks" tabindex="-1" data-thanks hidden>Wysłane. Odezwiemy się z&nbsp;pomysłem.</p>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="sec sec--pierwsza" id="jak-dzialamy" aria-labelledby="jak-h">
+          <h2 id="jak-h">Jak działamy</h2>
+          <div class="sec__body dialog">
+            <div>
+              <p>—&nbsp;Wiesz, co chcesz zmienić?</p>
+              <p>—&nbsp;Wdrażamy to.</p>
+            </div>
+            <div>
+              <p>—&nbsp;Nie masz pomysłu?</p>
+              <p>—&nbsp;Robimy audyt, znajdujemy i&nbsp;wdrażamy rozwiązanie.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="dlaczego" aria-labelledby="dlaczego-h">
+          <h2 id="dlaczego-h">Dlaczego Mytome</h2>
+          <ul class="sec__body why">
+            <li>
+              <h3>Indywidualne podejście</h3>
+              <p>Zaczynamy od rozmowy z&nbsp;ludźmi, którzy tę pracę wykonują. Nie mamy gotowego produktu do sprzedania.</p>
+            </li>
+            <li>
+              <h3>Lokalne wsparcie</h3>
+              <p>Działamy z&nbsp;Grodziska Mazowieckiego. Możemy przyjechać i&nbsp;usiąść z&nbsp;Twoim zespołem.</p>
+            </li>
+            <li>
+              <h3>Polskie rozwiązania dla polskich firm</h3>
+              <p>Narzędzie, umowa i&nbsp;wsparcie po polsku, na polskich dokumentach.</p>
+            </li>
+            <li>
+              <h3>Wsparcie po wdrożeniu</h3>
+              <p>Po starcie nie znikamy. Poprawiamy i&nbsp;dostrajamy narzędzie, kiedy już z&nbsp;niego korzystasz.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sec" aria-labelledby="kto-h">
+          <h2 id="kto-h">Kto za tym stoi</h2>
+          <ul class="sec__body team">
+            <li>
+              <span class="avatar" aria-hidden="true">MK</span>
+              <div>
+                <h3>Maksymilian Kałamański</h3>
+                <small>Sprzedaż i&nbsp;opieka nad klientem</small>
+                <p>To z&nbsp;nim rozmawiasz od pierwszego kontaktu.</p>
+              </div>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">AK</span>
+              <div>
+                <h3>Antoni Krasnodębski</h3>
+                <small>Backend i&nbsp;wdrożenia</small>
+                <p>Buduje narzędzie i&nbsp;uruchamia je w&nbsp;Twojej firmie.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
+        <div class="wrap contact__in">
+          <h2 id="kontakt-h">Porozmawiajmy</h2>
+          <p>Opowiedz, co zabiera czas w&nbsp;Twojej firmie. Powiemy, co da się z&nbsp;tym zrobić.</p>
+          <div data-form>
+            <div data-need-more>
+              <div class="fields">
+                <div class="field"><label for="imie">Imię</label><input id="imie" type="text" autocomplete="given-name" data-required /></div>
+                <div class="field"><label for="firma">Nazwa firmy</label><input id="firma" type="text" autocomplete="organization" data-required /></div>
+                <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" data-required /></div>
+                <div class="field"><label for="telefon">Telefon <span>(opcjonalnie)</span></label><input id="telefon" type="tel" autocomplete="tel" /></div>
+                <div class="field field--wide"><label for="wiadomosc">Wiadomość <span>(opcjonalnie)</span></label><textarea id="wiadomosc" rows="4"></textarea></div>
+              </div>
+              <div class="check">
+                <input id="zgoda" type="checkbox" data-required />
+                <label for="zgoda">Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. Szczegóły w&nbsp;<a href="#">polityce prywatności</a>.</label>
+              </div>
+              <div class="send">
+                <button class="btn" type="button" data-send>Wyślij</button>
+                <p role="alert" data-error hidden>Uzupełnij zaznaczone pola.</p>
+              </div>
+            </div>
+            <p class="thanks" tabindex="-1" data-thanks hidden>Wysłane. Dziękujemy, odezwiemy się.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="sec sec--pierwsza" id="wpisy" aria-labelledby="wpisy-h">
+          <h2 id="wpisy-h">Nasze wpisy</h2>
+          <p>To samo, co publikujemy w&nbsp;mediach społecznościowych. Bez żargonu.</p>
+          <ul class="sec__body posts">
+            <li>
+              <img src="grafiki/01-czesc-tu-mytome.webp" width="540" height="540" loading="lazy" alt="Cześć, tu Mytome. Budujemy narzędzia AI dla małych i średnich firm. Każde indywidualnie." />
+              <time datetime="2026-12-10">10 grudnia 2026</time>
+              <h3>Cześć, tu Mytome</h3>
+              <p>Jest nas dwóch: Maks i&nbsp;Antek. Działamy z&nbsp;Grodziska Mazowieckiego.</p>
+            </li>
+            <li>
+              <img src="grafiki/02-piec-zadan.webp" width="540" height="540" loading="lazy" alt="5 zadań, które AI zdejmie z Twojego zespołu: zamówienia z maila, faktury i dokumenty, oferty i wyceny, pytania klientów, raporty." />
+              <time datetime="2026-12-15">15 grudnia 2026</time>
+              <h3>5 zadań, które AI może zdjąć z&nbsp;zespołu</h3>
+              <p>To nie znaczy, że AI zrobi wszystko. Zrobi to, co powtarzalne.</p>
+            </li>
+            <li>
+              <img src="grafiki/03-chmura-czy-lokalnie.webp" width="540" height="540" loading="lazy" alt="AI w chmurze albo lokalnie u Ciebie. Ty decydujesz, dokąd trafiają dane Twojej firmy." />
+              <time datetime="2026-12-17">17 grudnia 2026</time>
+              <h3>Chmura czy lokalnie</h3>
+              <p>Gdzie trafiają dane Twojej firmy, kiedy pracuje na nich AI? To zależy od Ciebie.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot__in">
+          <div>
+            <span class="logo">
+              <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+                <circle cx="44" cy="15" r="7" fill="#4FD1C5" />
+                <path d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 45 H28" stroke="#4FD1C5" stroke-width="8" />
+              </svg>
+              <span>mytome</span>
+            </span>
+            <p class="foot__about">Wdrożenia AI i&nbsp;automatyzacja procesów dla małych i&nbsp;średnich firm w&nbsp;Polsce.</p>
+          </div>
+          <address class="foot__col"><span>[dane firmy]</span><span>[e-mail]</span></address>
+          <div class="foot__col"><a href="#wpisy">Wpisy</a><a href="#">Polityka prywatności</a></div>
+        </div>
+        <p class="foot__bottom">© 2026 Mytome. Sztuczna inteligencja po ludzku.</p>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        // Formularze w szkicu niczego nie wysyłają: sprawdzają pola i pokazują potwierdzenie.
+        document.querySelectorAll('[data-form]').forEach((form) => {
+          const need = form.querySelector('[data-need]');
+          const more = form.querySelector('[data-need-more]');
+          const error = form.querySelector('[data-error]');
+          const thanks = form.querySelector('[data-thanks]');
+          if (need) {
+            const open = () => {
+              if (!need.value.trim()) return need.focus();
+              more.hidden = false;
+              more.querySelector('input').focus();
+            };
+            form.querySelector('[data-need-next]').addEventListener('click', open);
+            need.addEventListener('keydown', (event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                open();
+              }
+            });
+          }
+          form.querySelector('[data-send]').addEventListener('click', () => {
+            const required = [...form.querySelectorAll('[data-required]')];
+            const missing = required.filter((field) => (field.type === 'checkbox' ? !field.checked : !field.value.trim()));
+            required.forEach((field) => field.removeAttribute('aria-invalid'));
+            missing.forEach((field) => field.setAttribute('aria-invalid', 'true'));
+            error.hidden = missing.length === 0;
+            if (missing.length) return missing[0].focus();
+            more.hidden = true;
+            const bar = form.querySelector('[data-bar]');
+            if (bar) bar.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

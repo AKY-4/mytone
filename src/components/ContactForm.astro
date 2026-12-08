@@ -268,11 +268,30 @@ const fallback = isPlaceholder(site.email) ? '' : ` albo napisz na ${site.email}
     back.addEventListener('click', () => show(current - 1, true));
 
     // Enter w polu działa jak „Dalej”, a na ostatnim kroku wysyła formularz.
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    const advance = () => {
       if (!validateStep()) return;
       if (current < last) show(current + 1, true);
       else send();
+    };
+
+    // Obsługujemy klawisz i kliknięcie wprost, a nie tylko zdarzenie „submit”:
+    // w osadzonym podglądzie (ramka bez prawa wysyłania formularzy) przeglądarka go nie zgłasza.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      advance();
+    });
+
+    form.addEventListener('keydown', (event) => {
+      const field = event.target;
+      if (event.key !== 'Enter' || event.isComposing) return;
+      if (!(field instanceof HTMLInputElement) || field.type === 'checkbox') return;
+      event.preventDefault();
+      advance();
+    });
+
+    submit.addEventListener('click', (event) => {
+      event.preventDefault();
+      advance();
     });
 
     // Komunikat znika, gdy tylko pole zostanie poprawione.

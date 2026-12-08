@@ -1,0 +1,91 @@
+---
+// Wpisy na stronie = te same treści, które idą do mediów społecznościowych.
+// Źródło: marketing/posty.json (teksty) i marketing/grafiki/ (kwadratowe grafiki).
+// Na stronę trafia wersja facebookowa bez hasztagów i bez końcowego „napisz w komentarzu / w wiadomości”.
+//
+// Wpis pojawia się dopiero w dniu swojej publikacji (pole „data”), przy najbliższym zbudowaniu strony.
+// W trybie `astro dev` oraz przy POSTS_PREVIEW=1 widać wszystkie, a przyszłe mają etykietę „Zaplanowany”.
+// Część wpisów ma rozwinięty artykuł na podstronie /wpisy/<adres>/ (src/artykuly); wtedy karta do niego prowadzi.
+import PostCard from './PostCard.astro';
+import { posts as all, articleHref, formatDate, graphicAlt, imageFor, isVisible, today, visibleArticles } from '../lib/wpisy';
+
+const key = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+const posts = all
+  .filter((post) => isVisible(post.data))
+  .filter((post) => imageFor(post.grafika.plik))
+  .sort((a, b) => b.data.localeCompare(a.data))
+  .map((post) => {
+    const graphic = post.grafika;
+
+    let paragraphs = post.facebook
+      .split(/\n{2,}/)
+      .map((paragraph) => paragraph.trim())
+      .filter((paragraph) => paragraph && !/^#\S+(\s+#\S+)*$/.test(paragraph));
+
+    // Ostatni akapit w mediach społecznościowych to zachęta do komentarza albo wiadomości; na stronie nie pasuje.
+    if (/w komentarzu|w wiadomości|\[adres strony\]/.test(paragraphs.at(-1) ?? '')) paragraphs = paragraphs.slice(0, -1);
+    // Pierwszy akapit bywa powtórzeniem tytułu.
+    if (paragraphs.length > 1 && key(paragraphs[0]) === key(post.temat)) paragraphs = paragraphs.slice(1);
+
+    return {
+      date: post.data,
+      dateLabel: formatDate(post.data),
+      planned: post.data > today,
+      tag: graphic.etykieta,
+      title: post.temat,
+      image: imageFor(graphic.plik)!,
+      alt: graphicAlt(graphic),
+      lead: paragraphs[0],
+      rest: paragraphs.slice(1),
+      // Rozwinięty artykuł na osobnej podstronie, jeśli jest już opublikowany.
+      href: articleHref(post.nr),
+    };
+  });
+
+// Na stronie głównej widać trzy najnowsze wpisy; starsze chowają się pod „Pokaż starsze wpisy”.
+const VISIBLE = 3;
+const groups = [posts.slice(0, VISIBLE), posts.slice(VISIBLE)];
+---
+
+{
+  posts.length > 0 && (
+    <section class="section" id="wpisy" aria-labelledby="wpisy-h">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="wpisy-h">
+            Nasze <span class="accent">wpisy</span>
+          </h2>
+          <p>To samo, co publikujemy w&nbsp;mediach społecznościowych. Bez żargonu.</p>
+        </div>
+        <ul class="posts">
+          {groups[0].map((post) => (
+            <li>
+              <PostCard post={post} />
+            </li>
+          ))}
+        </ul>
+        {groups[1].length > 0 && (
+          <details class="posts__older">
+            <summary>
+              <span class="post__more">Pokaż starsze wpisy ({groups[1].length})</span>
+              <span class="post__less">Zwiń starsze wpisy</span>
+            </summary>
+            <ul class="posts">
+              {groups[1].map((post) => (
+                <li>
+                  <PostCard post={post} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {visibleArticles.length > 0 && (
+          <p class="posts__all">
+            <a href="/wpisy/">Wszystkie artykuły</a>
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}

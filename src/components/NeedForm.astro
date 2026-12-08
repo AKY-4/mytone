@@ -1,0 +1,294 @@
+---
+import Icon from './Icon.astro';
+import { site, isPlaceholder } from '../../site.config.mjs';
+
+const fallback = isPlaceholder(site.email) ? '' : ` albo napisz na ${site.email}`;
+---
+
+<!--
+  Pole w stylu wyszukiwarki: klient opisuje problem, Enter odsłania dane kontaktowe.
+  Zgłoszenie idzie na ten sam adres co formularz kontaktowy (opis trafia do pola „wiadomosc”).
+  Bez JS wszystkie pola są widoczne od razu i formularz wysyła się zwykłym POST-em.
+-->
+<div class="need" data-need>
+  <form action={site.formEndpoint} method="post" data-fallback={fallback}>
+    <h3><label for="potrzeba">Jaki problem mamy rozwiązać?</label></h3>
+    <p class="need__hint" id="potrzeba-opis">
+      Opisz go w&nbsp;jednym zdaniu. Odezwiemy się z&nbsp;pomysłem.
+    </p>
+
+    <div class="need__bar">
+      <Icon name="research" />
+      <input
+        id="potrzeba"
+        name="wiadomosc"
+        type="text"
+        required
+        maxlength="500"
+        autocomplete="off"
+        enterkeyhint="next"
+        placeholder="np. ręcznie przepisujemy zamówienia z maili"
+        aria-describedby="potrzeba-opis potrzeba-blad"
+        data-err-missing="Opisz w kilku słowach, w czym mamy pomóc."
+      />
+      <button class="need__go" type="submit" aria-label="Dalej" data-need-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    <p class="field__error" id="potrzeba-blad" hidden></p>
+
+    <div class="need__details card" role="group" aria-labelledby="need-kontakt" data-need-details>
+      <p class="need__title" id="need-kontakt">Gdzie mamy się odezwać?</p>
+      <div class="need__fields">
+        <div class="field">
+          <label for="p-imie">Imię</label>
+          <input
+            id="p-imie"
+            name="imie"
+            type="text"
+            autocomplete="given-name"
+            required
+            maxlength="80"
+            aria-describedby="p-imie-blad"
+            data-err-missing="Podaj swoje imię."
+          />
+          <p class="field__error" id="p-imie-blad" hidden></p>
+        </div>
+        <div class="field">
+          <label for="p-firma">Nazwa firmy</label>
+          <input
+            id="p-firma"
+            name="firma"
+            type="text"
+            autocomplete="organization"
+            required
+            maxlength="120"
+            aria-describedby="p-firma-blad"
+            data-err-missing="Podaj nazwę firmy."
+          />
+          <p class="field__error" id="p-firma-blad" hidden></p>
+        </div>
+        <div class="field">
+          <label for="p-telefon">Telefon <span class="opt">(opcjonalnie)</span></label>
+          <input
+            id="p-telefon"
+            name="telefon"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            maxlength="20"
+            pattern="[0-9 +\(\)\-]{7,20}"
+            aria-describedby="p-telefon-blad"
+            data-err-invalid="Sprawdź numer telefonu. Przykład: 600 100 200"
+          />
+          <p class="field__error" id="p-telefon-blad" hidden></p>
+        </div>
+        <div class="field">
+          <label for="p-email">E-mail</label>
+          <input
+            id="p-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            required
+            maxlength="160"
+            aria-describedby="p-email-blad"
+            data-err-missing="Podaj adres e-mail."
+            data-err-invalid="Sprawdź adres e-mail. Przykład: jan@firma.pl"
+          />
+          <p class="field__error" id="p-email-blad" hidden></p>
+        </div>
+      </div>
+
+      <div class="check">
+        <input
+          id="p-zgoda"
+          name="zgoda"
+          type="checkbox"
+          value="tak"
+          required
+          aria-describedby="p-zgoda-blad"
+          data-err-missing="Zaznacz zgodę, żebyśmy mogli Ci odpowiedzieć."
+        />
+        <label for="p-zgoda">
+          Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zgłoszenie. Szczegóły w&nbsp;<a
+            href="/polityka-prywatnosci/">polityce prywatności</a
+          >.
+        </label>
+        <p class="field__error" id="p-zgoda-blad" hidden></p>
+      </div>
+
+      <!-- Pułapka na boty: człowiek tego pola nie widzi i nie wypełnia. -->
+      <div class="hp" aria-hidden="true">
+        <label for="p-website">Zostaw to pole puste</label>
+        <input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="t" value="" data-time />
+
+      <p class="form__status" role="alert" data-need-status hidden></p>
+
+      <div class="need__actions">
+        <button class="btn" type="submit" data-need-submit>Wyślij</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="thanks" data-need-thanks tabindex="-1" hidden>
+    <Icon name="ok" />
+    <h3>Dziękujemy!</h3>
+    <p>Mamy Twój opis. Odezwiemy się najszybciej, jak się da.</p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-need]');
+  const form = root?.querySelector<HTMLFormElement>('form');
+
+  if (root && form) {
+    const need = form.querySelector<HTMLInputElement>('#potrzeba')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-need-submit]')!;
+    const status = form.querySelector<HTMLElement>('[data-need-status]')!;
+    const time = form.querySelector<HTMLInputElement>('[data-time]')!;
+    const thanks = root.querySelector<HTMLElement>('[data-need-thanks]')!;
+    let open = false;
+    let sending = false;
+
+    // Od tej chwili walidację i komunikaty przejmuje skrypt.
+    form.noValidate = true;
+    time.value = String(Date.now());
+
+    const fields = () =>
+      [...form.querySelectorAll<HTMLInputElement>('input')].filter(
+        (field) => field.type !== 'hidden' && field.name !== 'website',
+      );
+
+    const errorFor = (field: HTMLInputElement): string => {
+      const empty = field.type === 'checkbox' ? !field.checked : !field.value.trim();
+      if (field.required && empty) return field.dataset.errMissing || 'Uzupełnij to pole.';
+      if (!empty && !field.validity.valid) return field.dataset.errInvalid || 'Sprawdź to pole.';
+      return '';
+    };
+
+    const validateField = (field: HTMLInputElement): boolean => {
+      const message = errorFor(field);
+      const box = document.getElementById(`${field.id}-blad`);
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      if (box) {
+        box.textContent = message;
+        box.hidden = !message;
+      }
+      return !message;
+    };
+
+    const setStatus = (message: string) => {
+      status.textContent = message;
+      status.hidden = !message;
+    };
+
+    // Ten sam limit po stronie przeglądarki co w formularzu kontaktowym:
+    // najwyżej 3 wysyłki na 10 minut. Właściwy limit pilnuje serwer.
+    const KEY = 'mytome-form';
+    const WINDOW = 10 * 60 * 1000;
+    const recent = (): number[] => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || '[]') as number[];
+        return saved.filter((stamp) => Date.now() - stamp < WINDOW);
+      } catch {
+        return [];
+      }
+    };
+    const remember = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...recent(), Date.now()]));
+      } catch {
+        /* brak dostępu do localStorage niczego nie psuje */
+      }
+    };
+
+    const tooMany = 'Za dużo zgłoszeń naraz. Spróbuj ponownie za kilka minut.';
+    const failed = `Nie udało się wysłać wiadomości. Spróbuj jeszcze raz${form.dataset.fallback || ''}.`;
+
+    const send = async () => {
+      if (sending) return;
+      if (recent().length >= 3) return setStatus(tooMany);
+
+      sending = true;
+      setStatus('');
+      submit.setAttribute('aria-disabled', 'true');
+      submit.textContent = 'Wysyłam…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          remember();
+          form.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+          form.reset();
+        } else if (response.status === 429) {
+          setStatus(tooMany);
+        } else {
+          const data = (await response.json().catch(() => null)) as { error?: string } | null;
+          setStatus(response.status === 422 && data?.error ? data.error : failed);
+        }
+      } catch {
+        setStatus(failed);
+      } finally {
+        sending = false;
+        submit.removeAttribute('aria-disabled');
+        submit.textContent = 'Wyślij';
+      }
+    };
+
+    // Enter w polu z opisem (albo strzałka) odsłania dane kontaktowe;
+    // kolejny Enter (albo „Wyślij”) wysyła zgłoszenie.
+    const advance = () => {
+      if (!open) {
+        if (!validateField(need)) return need.focus();
+        open = true;
+        root.classList.add('is-open');
+        form.querySelector<HTMLInputElement>('#p-imie')!.focus();
+        return;
+      }
+
+      const invalid = fields().filter((field) => !validateField(field));
+      if (invalid.length) return invalid[0].focus();
+      send();
+    };
+
+    // Obsługujemy klawisz i kliknięcia wprost, a nie tylko zdarzenie „submit”:
+    // w osadzonym podglądzie (ramka bez prawa wysyłania formularzy) przeglądarka go nie zgłasza.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      advance();
+    });
+
+    form.addEventListener('keydown', (event) => {
+      const field = event.target;
+      if (event.key !== 'Enter' || event.isComposing) return;
+      if (!(field instanceof HTMLInputElement) || field.type === 'checkbox') return;
+      event.preventDefault();
+      advance();
+    });
+
+    for (const button of [form.querySelector<HTMLButtonElement>('[data-need-next]')!, submit]) {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        advance();
+      });
+    }
+
+    // Komunikat znika, gdy tylko pole zostanie poprawione.
+    form.addEventListener('input', (event) => {
+      const field = event.target as HTMLInputElement;
+      if (field.getAttribute?.('aria-invalid') === 'true') validateField(field);
+    });
+  }
+</script>

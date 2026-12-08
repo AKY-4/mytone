@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Robot-przewodnik – szkic</title>
+<style>
+@font-face{font-family:Oxanium;src:url("../../public/fonts/oxanium-latin-wght-normal.woff2") format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Oxanium;src:url("../../public/fonts/oxanium-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 800;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Nunito;src:url("../../public/fonts/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Nunito;src:url("../../public/fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 1000;unicode-range:U+0100-02BA,U+1E00-1E9F}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:740px;background:#f7f6f3;color:#2e3742;font-family:Nunito,sans-serif;padding:56px 64px}
+h1{font:700 44px/1 Oxanium,sans-serif}
+h1 span{color:#0e8f86}
+.opis{font:600 24px/1.4 Nunito;color:#56616d;margin-top:12px}
+.pozy{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}
+figure{background:#fff;border:2px solid #e6e4de;border-radius:24px;padding:12px 12px 24px;text-align:center;
+  --korpus:#2e3742;--staw:#56616d;--ekran:#1b2128;--swiatlo:#4fd1c5;--akcent:#0e8f86;--znak:#f7f6f3}
+figure.ciemna{background:#2e3742;border-color:#2e3742;color:#f7f6f3;
+  --korpus:#f7f6f3;--staw:#c9ced4;--ekran:#1b2128;--swiatlo:#4fd1c5;--akcent:#4fd1c5;--znak:#2e3742}
+svg{width:100%;height:auto;display:block}
+figcaption{font:700 26px/1.2 Oxanium,sans-serif}
+figcaption small{display:block;font:600 20px/1.3 Nunito;color:#56616d;margin-top:6px}
+.ciemna figcaption small{color:#c9ced4}
+.korpus{fill:var(--korpus)}
+.staw{fill:var(--staw)}
+.ekran{fill:var(--ekran)}
+.swiatlo{fill:var(--swiatlo)}
+.akcent{fill:var(--akcent)}
+.reka{fill:none;stroke:var(--korpus);stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.kreska{fill:none;stroke:var(--swiatlo);stroke-width:7;stroke-linecap:round}
+.iskra{fill:none;stroke:var(--akcent);stroke-width:6;stroke-linecap:round}
+.antena{stroke:var(--korpus);stroke-width:8;stroke-linecap:round}
+.znak{fill:none;stroke:var(--znak);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.znak-pas{stroke:var(--swiatlo);stroke-width:8}
+</style>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Części wspólne dla wszystkich póz -->
+    <g id="tulow">
+      <rect class="staw" x="162" y="330" width="24" height="56" rx="6"/>
+      <rect class="staw" x="214" y="330" width="24" height="56" rx="6"/>
+      <rect class="korpus" x="148" y="382" width="50" height="24" rx="12"/>
+      <rect class="korpus" x="202" y="382" width="50" height="24" rx="12"/>
+      <rect class="staw" x="186" y="196" width="28" height="22" rx="4"/>
+      <rect class="korpus" x="138" y="212" width="124" height="126" rx="30"/>
+      <g transform="translate(176 244) scale(.75)">
+        <circle class="swiatlo" cx="44" cy="15" r="7"/>
+        <path class="znak" d="M8 56 V40 A12 12 0 0 1 32 40 V56 M32 40 A12 12 0 0 1 56 40 V56"/>
+        <path class="znak-pas" d="M12 45 H28"/>
+      </g>
+      <circle class="staw" cx="138" cy="242" r="13"/>
+      <circle class="staw" cx="262" cy="242" r="13"/>
+    </g>
+    <g id="glowa">
+      <path class="antena" d="M200 98 V72"/>
+      <circle class="akcent" cx="200" cy="60" r="13"/>
+      <rect class="akcent" x="116" y="130" width="16" height="36" rx="8"/>
+      <rect class="akcent" x="268" y="130" width="16" height="36" rx="8"/>
+      <rect class="korpus" x="128" y="96" width="144" height="106" rx="32"/>
+      <rect class="ekran" x="144" y="112" width="112" height="74" rx="22"/>
+    </g>
+  </defs>
+</svg>
+<h1>Robot-przewodnik <span>Mytome</span></h1>
+<p class="opis">Kropka na antenie i sygnet na piersi pochodzą z logo. Ekran zamiast twarzy pokazuje emocje oczami.</p>
+<div class="pozy">
+  <figure>
+    <svg viewBox="0 0 480 430">
+      <path class="reka" d="M138 242 Q112 270 110 306"/><circle class="swiatlo" cx="110" cy="314" r="15"/>
+      <path class="reka" d="M262 242 Q302 228 316 184"/><circle class="swiatlo" cx="318" cy="172" r="15"/>
+      <path class="iskra" d="M346 152 q14 -10 12 -28 M362 180 q22 -8 30 -30"/>
+      <use href="#tulow"/><use href="#glowa"/>
+      <rect class="swiatlo" x="170" y="130" width="16" height="28" rx="8"/><rect class="swiatlo" x="214" y="130" width="16" height="28" rx="8"/>
+      <path class="kreska" d="M188 170 Q200 178 212 170"/>
+    </svg>
+    <figcaption>Cześć<small>początek każdego odcinka</small></figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 480 430">
+      <rect x="346" y="166" width="118" height="150" rx="14" fill="#f7f6f3" stroke="#e6e4de" stroke-width="4"/>
+      <path d="M366 202 H444 M366 232 H428 M366 262 H444" stroke="#2e3742" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+      <circle cx="374" cy="290" r="8" fill="#0e8f86"/>
+      <path class="reka" d="M138 242 Q112 270 110 306"/><circle class="swiatlo" cx="110" cy="314" r="15"/>
+      <path class="reka" d="M262 244 Q292 256 318 246"/><circle class="swiatlo" cx="328" cy="243" r="15"/>
+      <use href="#tulow"/><use href="#glowa"/>
+      <rect class="swiatlo" x="180" y="130" width="16" height="28" rx="8"/><rect class="swiatlo" x="224" y="130" width="16" height="28" rx="8"/>
+      <path class="kreska" d="M198 170 Q210 178 222 170"/>
+    </svg>
+    <figcaption>Tłumaczy<small>pokazuje przykład na ekranie</small></figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 480 430">
+      <text x="310" y="130" font-family="Oxanium" font-weight="700" font-size="110" fill="#0e8f86">?</text>
+      <path class="reka" d="M138 242 Q112 270 110 306"/><circle class="swiatlo" cx="110" cy="314" r="15"/>
+      <path class="reka" d="M262 246 L306 262 L288 214"/><circle class="swiatlo" cx="285" cy="204" r="15"/>
+      <use href="#tulow"/>
+      <g transform="rotate(-7 200 200)">
+        <use href="#glowa"/>
+        <rect class="swiatlo" x="172" y="126" width="16" height="28" rx="8"/><rect class="swiatlo" x="216" y="134" width="16" height="14" rx="7"/>
+        <path class="kreska" d="M192 172 H208"/>
+      </g>
+    </svg>
+    <figcaption>Hmm<small>pytanie, od którego zaczyna się temat</small></figcaption>
+  </figure>
+  <figure class="ciemna">
+    <svg viewBox="0 0 480 430">
+      <path class="reka" d="M138 242 Q98 228 84 184"/><circle class="swiatlo" cx="82" cy="172" r="15"/>
+      <path class="reka" d="M262 242 Q302 228 316 184"/><circle class="swiatlo" cx="318" cy="172" r="15"/>
+      <path class="iskra" d="M48 120 v-26 M35 107 h26 M360 116 v-26 M347 103 h26 M398 200 v-20 M388 190 h20"/>
+      <use href="#tulow"/><use href="#glowa"/>
+      <path class="kreska" d="M168 148 q10 -16 20 0 M212 148 q10 -16 20 0"/>
+      <path class="swiatlo" d="M184 164 Q200 184 216 164 Z"/>
+    </svg>
+    <figcaption>Gotowe<small>wniosek na koniec, wersja na ciemne tło</small></figcaption>
+  </figure>
+</div>
+</html>

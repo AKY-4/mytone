@@ -1,0 +1,115 @@
+---
+// Podstrona jednego artykułu. Treść: src/artykuly/<slug>.md, data i grafika: marketing/posty.json.
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { visibleArticles, type Article } from '../../lib/wpisy';
+import { site } from '../../../site.config.mjs';
+
+export function getStaticPaths() {
+  return visibleArticles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const html = await article.html();
+const more = visibleArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const share = await getImage({ src: article.image, width: 1080, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${abs(article.href)}#article`,
+      headline: article.title,
+      description: article.description,
+      inLanguage: 'pl-PL',
+      datePublished: article.date,
+      dateModified: article.date,
+      image: abs(share.src),
+      mainEntityOfPage: abs(article.href),
+      author: { '@type': 'Organization', '@id': `${abs('/')}#organization`, name: site.name, url: abs('/') },
+      publisher: { '@type': 'Organization', '@id': `${abs('/')}#organization`, name: site.name, url: abs('/') },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: site.name, item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: 'Wpisy', item: abs('/wpisy/') },
+        { '@type': 'ListItem', position: 3, name: article.title, item: abs(article.href) },
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  title={`${article.seoTitle} | ${site.name}`}
+  description={article.description}
+  jsonLd={jsonLd}
+  type="article"
+  published={article.date}
+  image={{ src: share.src, width: 1080, height: 1080, alt: article.alt }}
+>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Ścieżka">
+      <a href="/">{site.name}</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wpisy/">Wpisy</a>
+    </nav>
+
+    <article class="article">
+      <header class="prose article__head">
+        <p class="post__meta">
+          <span class="post__tag">{article.tag}</span>
+          <time datetime={article.date}>{article.dateLabel}</time>
+          {article.planned && <span class="post__planned">Zaplanowany</span>}
+        </p>
+        <h1>{article.title}</h1>
+      </header>
+
+      <figure class="article__art">
+        <Image
+          src={article.image}
+          alt={article.alt}
+          widths={[360, 540, 720]}
+          sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 28rem, 90vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <div class="prose article__body">
+        <Fragment set:html={html} />
+      </div>
+
+      <aside class="card article__cta" aria-labelledby="cta-h">
+        <h2 id="cta-h">Masz takie zadanie w&nbsp;firmie?</h2>
+        <p>Opisz je w&nbsp;kilku zdaniach. Odezwiemy się z&nbsp;pomysłem.</p>
+        <a class="btn" href="/#kontakt">Porozmawiajmy</a>
+      </aside>
+    </article>
+
+    {
+      more.length > 0 && (
+        <section class="article__more" aria-labelledby="wiecej-h">
+          <h2 id="wiecej-h">Czytaj też</h2>
+          <ul>
+            {more.map((item) => (
+              <li>
+                <a href={item.href}>{item.title}</a>
+                <span>{item.tag}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>

@@ -1,15 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
+import NeedForm from '../components/NeedForm.astro';
+import Posts from '../components/Posts.astro';
 import { site } from '../../site.config.mjs';
 
 const url = site.url;
 
+const takeover = ['zamówienia z maila', 'faktury i dokumenty', 'oferty i wyceny', 'pytania klientów', 'raporty'];
+
 const reasons = [
-  'Indywidualne podejście',
-  'Lokalne wsparcie',
-  'Polskie rozwiązania dla polskich firm',
-  'Wsparcie po wdrożeniu',
+  {
+    title: 'Indywidualne podejście',
+    text: 'Zaczynamy od rozmowy z ludźmi, którzy tę pracę wykonują. Nie mamy gotowego produktu do sprzedania.',
+  },
+  {
+    title: 'Lokalne wsparcie',
+    text: 'Działamy z Grodziska Mazowieckiego. Możemy przyjechać i usiąść z Twoim zespołem.',
+  },
+  {
+    title: 'Polskie rozwiązania dla polskich firm',
+    text: 'Narzędzie, umowa i wsparcie po polsku, na polskich dokumentach.',
+  },
+  {
+    title: 'Wsparcie po wdrożeniu',
+    text: 'Po starcie nie znikamy. Poprawiamy i dostrajamy narzędzie, kiedy już z niego korzystasz.',
+  },
+];
+
+// Zdjęcia dojdą później; do tego czasu w kółku są inicjały.
+const team = [
+  {
+    name: 'Maksymilian Kałamański',
+    initials: 'MK',
+    role: 'Sprzedaż i opieka nad klientem',
+    text: 'To z nim rozmawiasz od pierwszego kontaktu.',
+  },
+  {
+    name: 'Antoni Krasnodębski',
+    initials: 'AK',
+    role: 'Backend i wdrożenia',
+    text: 'Buduje narzędzie i uruchamia je w Twojej firmie.',
+  },
 ];
 
 const jsonLd = {
@@ -26,6 +58,7 @@ const jsonLd = {
       description: site.description,
       email: site.email,
       telephone: site.phone,
+      founder: team.map((person) => ({ '@type': 'Person', name: person.name, jobTitle: person.role })),
     },
     {
       '@type': 'ProfessionalService',
@@ -81,8 +114,93 @@ const jsonLd = {
     <div class="container">
       <div class="section__head">
         <h2 id="pomagamy-h">W czym <span class="accent">pomagamy</span></h2>
-        <p>Realizujemy wdrożenia narzędzi wspieranych sztuczną inteligencją, dostosowane do indywidualnych potrzeb.</p>
+        <div class="rotator">
+          <p class="rotator__text">
+            <span class="rotator__lead">Budujemy narzędzia AI, które przejmują</span>
+            <span class="sr-only">: {takeover.join(', ')}.</span>
+            <span class="rotator__window" aria-hidden="true">
+              <span class="rotator__track">
+                {takeover.map((item) => <span>{item}</span>)}
+                <span class="rotator__dup">{takeover[0]}</span>
+              </span>
+            </span>
+          </p>
+          <p class="rotator__claim">
+            <span>Nie sprzedajemy gotowych programów.</span>
+            Każde narzędzie budujemy <strong>indywidualnie</strong>, pod&nbsp;jedną firmę i&nbsp;jej sposób pracy.
+          </p>
+        </div>
       </div>
+
+      <div class="where">
+        <h3>AI w&nbsp;chmurze albo lokalnie u&nbsp;Ciebie</h3>
+        <p class="where__lead">Ty decydujesz, dokąd trafiają dane Twojej firmy.</p>
+        <div class="where__options">
+          <article>
+            <svg class="where__art" viewBox="0 0 320 170" aria-hidden="true" focusable="false">
+              <path class="where__track" d="M70 76 C70 14 180 0 232 58"></path>
+              <path d="M24 150 H116"></path>
+              <path d="M36 150 V92 a6 6 0 0 1 6 -6 h56 a6 6 0 0 1 6 6 V150"></path>
+              <rect x="50" y="100" width="12" height="12" rx="2"></rect>
+              <rect x="78" y="100" width="12" height="12" rx="2"></rect>
+              <rect x="50" y="124" width="12" height="12" rx="2"></rect>
+              <rect x="78" y="124" width="12" height="12" rx="2"></rect>
+              <path d="M230 92 a21 21 0 0 1 -3 -41.8 a28 28 0 0 1 54 -6 a20 20 0 0 1 4 47.8 z"></path>
+              <text x="256" y="78" text-anchor="middle">AI</text>
+              <circle class="where__dot where__dot--moving" r="8">
+                <animateMotion
+                  dur="4s"
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keyPoints="0;1;1;0;0"
+                  keyTimes="0;0.4;0.5;0.9;1"
+                  keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+                  path="M70 76 C70 14 180 0 232 58"></animateMotion>
+              </circle>
+              <circle class="where__dot where__dot--static" cx="151" cy="19" r="8"></circle>
+            </svg>
+            <h4>W chmurze</h4>
+            <p>
+              Dane są przesyłane do modelu AI w&nbsp;chmurze i&nbsp;wracają z&nbsp;gotowym wynikiem. Szybki start, bez
+              własnego sprzętu.
+            </p>
+          </article>
+          <p class="where__or">albo</p>
+          <article>
+            <svg class="where__art" viewBox="0 0 320 170" aria-hidden="true" focusable="false">
+              <path
+                class="where__wall"
+                pathLength="75"
+                d="M72 22 H248 a20 20 0 0 1 20 20 V142 a20 20 0 0 1 -20 20 H72 a20 20 0 0 1 -20 -20 V42 a20 20 0 0 1 20 -20 z"
+              ></path>
+              <path class="where__track" d="M118 76 C118 38 218 38 218 84"></path>
+              <path d="M72 150 H164"></path>
+              <path d="M84 150 V92 a6 6 0 0 1 6 -6 h56 a6 6 0 0 1 6 6 V150"></path>
+              <rect x="98" y="100" width="12" height="12" rx="2"></rect>
+              <rect x="126" y="100" width="12" height="12" rx="2"></rect>
+              <rect x="98" y="124" width="12" height="12" rx="2"></rect>
+              <rect x="126" y="124" width="12" height="12" rx="2"></rect>
+              <rect class="where__ai" x="196" y="98" width="44" height="44" rx="9"></rect>
+              <text x="218" y="125" text-anchor="middle">AI</text>
+              <circle class="where__dot where__dot--moving" r="8">
+                <animateMotion
+                  dur="4s"
+                  repeatCount="indefinite"
+                  calcMode="spline"
+                  keyPoints="0;1;1;0;0"
+                  keyTimes="0;0.4;0.5;0.9;1"
+                  keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+                  path="M118 76 C118 38 218 38 218 84"></animateMotion>
+              </circle>
+              <circle class="where__dot where__dot--static" cx="168" cy="48" r="8"></circle>
+            </svg>
+            <h4>Lokalnie w&nbsp;Twojej firmie</h4>
+            <p>AI działa na serwerze u&nbsp;Ciebie. Dane nie opuszczają firmy.</p>
+          </article>
+        </div>
+      </div>
+
+      <NeedForm />
     </div>
   </section>
 
@@ -111,8 +229,35 @@ const jsonLd = {
           <h2 id="dlaczego-h">Dlaczego <span class="accent">Mytome</span></h2>
         </div>
         <ul class="why__list">
-          {reasons.map((reason) => <li>{reason}</li>)}
+          {
+            reasons.map((reason) => (
+              <li>
+                <h3>{reason.title}</h3>
+                <p>{reason.text}</p>
+              </li>
+            ))
+          }
         </ul>
+
+        <div class="why__team">
+          <h3>Kto za tym stoi</h3>
+          <ul class="why__people">
+            {
+              team.map((person) => (
+                <li>
+                  <span class="why__avatar" aria-hidden="true">
+                    {person.initials}
+                  </span>
+                  <div>
+                    <p class="why__name">{person.name}</p>
+                    <p class="why__role">{person.role}</p>
+                    <p>{person.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -137,4 +282,6 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <Posts />
 </Base>

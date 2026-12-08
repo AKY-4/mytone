@@ -1,0 +1,72 @@
+---
+// Jedna karta wpisu: grafika, etykieta z datą, tytuł i pierwszy akapit.
+// Jeśli wpis ma rozwinięty artykuł (href), karta prowadzi do niego.
+// Jeśli nie ma, reszta krótkiego tekstu chowa się pod „Czytaj całość”.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  post: {
+    date: string;
+    dateLabel: string;
+    planned: boolean;
+    tag: string;
+    title: string;
+    image: ImageMetadata;
+    alt: string;
+    lead: string;
+    rest: string[];
+    href?: string;
+  };
+  /** Poziom nagłówka: h3 w sekcji strony głównej, h2 na liście /wpisy/. */
+  heading?: 'h2' | 'h3';
+}
+
+const { post, heading: Heading = 'h3' } = Astro.props;
+// Pojedynczy znak nowej linii w tekście wpisu to nowy wiersz, nie nowy akapit.
+const lines = (paragraph: string) => paragraph.split('\n');
+---
+
+<article class="card post">
+  <Image
+    src={post.image}
+    alt={post.alt}
+    widths={[360, 540, 720]}
+    sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 90vw"
+    format="webp"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="post__body">
+    <p class="post__meta">
+      <span class="post__tag">{post.tag}</span>
+      <time datetime={post.date}>{post.dateLabel}</time>
+      {post.planned && <span class="post__planned">Zaplanowany</span>}
+    </p>
+    <Heading class="post__title">{post.href ? <a href={post.href}>{post.title}</a> : post.title}</Heading>
+    <div class="post__text">
+      <p>{lines(post.lead).map((line, index) => [index > 0 && <br />, line])}</p>
+      {
+        post.href ? (
+          <p class="post__link">
+            <a href={post.href}>
+              Czytaj artykuł<span class="sr-only">: {post.title}</span>
+            </a>
+          </p>
+        ) : (
+          post.rest.length > 0 && (
+            <details>
+              <summary>
+                <span class="post__more">Czytaj całość</span>
+                <span class="post__less">Zwiń</span>
+              </summary>
+              {post.rest.map((paragraph) => (
+                <p>{lines(paragraph).map((line, index) => [index > 0 && <br />, line])}</p>
+              ))}
+            </details>
+          )
+        )
+      }
+    </div>
+  </div>
+</article>

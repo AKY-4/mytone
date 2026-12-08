@@ -4,14 +4,36 @@
     {
       "name": "mytome-test",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["astro", "dev", "--port", "4321"],
+      "runtimeArgs": [
+        "astro",
+        "dev",
+        "--port",
+        "4321"
+      ],
       "port": 4321
     },
     {
       "name": "mytome",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["wrangler", "pages", "dev", "dist", "--port", "8788", "--kv", "RATE_LIMIT"],
+      "runtimeArgs": [
+        "wrangler",
+        "pages",
+        "dev",
+        "dist",
+        "--port",
+        "8788",
+        "--kv",
+        "RATE_LIMIT"
+      ],
       "port": 8788
+    },
+    {
+      "name": "szkice",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "szkice/podglad.mjs"
+      ],
+      "port": 4330
     }
   ]
 }

@@ -8,3 +8,12 @@ lighthouse/
 
 # Jednoplikowa kopia do podglądu, generowana z dist/
 mytome-strona.html
+
+# Strona kampanii generowana z marketing/posty.json
+marketing/strona/
+
+# Wyeksportowane filmy (duże pliki, do odtworzenia skryptem eksport.mjs)
+marketing/filmy/*.mp4
+marketing/filmy/*.webm
+marketing/filmy/*.wav
+marketing/filmy/glos/

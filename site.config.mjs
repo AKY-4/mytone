@@ -15,7 +15,7 @@ export const site = {
   address: {
     street: '[ulica i numer]',
     postalCode: '[kod pocztowy]',
-    city: '[miasto]',
+    city: 'Grodzisk Mazowiecki',
   },
   phone: '[telefon]',
 

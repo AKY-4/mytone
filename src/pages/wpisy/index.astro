@@ -1,0 +1,57 @@
+---
+// Lista rozwiniętych artykułów. Dopóki żaden nie jest jeszcze opublikowany, strona zostaje poza wyszukiwarkami.
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { nbsp, visibleArticles } from '../../lib/wpisy';
+import { site } from '../../../site.config.mjs';
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const empty = visibleArticles.length === 0;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${abs('/wpisy/')}#blog`,
+  name: `Wpisy ${site.name}`,
+  inLanguage: 'pl-PL',
+  url: abs('/wpisy/'),
+  publisher: { '@type': 'Organization', '@id': `${abs('/')}#organization`, name: site.name, url: abs('/') },
+  blogPost: visibleArticles.map((article) => ({
+    '@type': 'BlogPosting',
+    headline: article.title,
+    url: abs(article.href),
+    datePublished: article.date,
+  })),
+};
+---
+
+<Base
+  title={`AI w małej firmie po ludzku: wpisy | ${site.name}`}
+  description="Krótkie, konkretne artykuły o tym, gdzie AI przydaje się w małej firmie, jak zacząć wdrożenie i co dzieje się z danymi. Bez żargonu."
+  jsonLd={empty ? undefined : jsonLd}
+  noindex={empty}
+>
+  <div class="container page">
+    <div class="section__head">
+      <h1>AI w&nbsp;małej firmie, <span class="accent">po ludzku</span></h1>
+      <p>Gdzie AI się przydaje, jak zacząć i&nbsp;co dzieje się z&nbsp;danymi. Bez żargonu.</p>
+    </div>
+
+    {
+      empty ? (
+        <p>Pierwsze wpisy pojawią się tu wkrótce.</p>
+      ) : (
+        <ul class="posts">
+          {visibleArticles.map((article) => (
+            <li>
+              <PostCard
+                heading="h2"
+                post={{ ...article, lead: nbsp(article.description), rest: [], href: article.href }}
+              />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Base>

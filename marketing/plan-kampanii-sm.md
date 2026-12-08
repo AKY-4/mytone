@@ -1,14 +1,14 @@
 # Plan kampanii w mediach społecznościowych – Mytome
 
-Wersja 2, stan na 8 grudnia 2026. Start 20 grudnia, najmocniejsze uderzenie 24 grudnia – 3 stycznia.
+Wersja 3, stan na 8 grudnia 2026. Pierwsze publikacje 14 grudnia, start 20 grudnia, najmocniejsze uderzenie 24 grudnia – 3 stycznia.
 
 To propozycja do zatwierdzenia: nic z tego planu nie jest jeszcze wyprodukowane ani zaplanowane w żadnym narzędziu (poza ośmioma istniejącymi grafikami i gotowym odcinkiem 1). Dat w `posty.json` i w kalendarzu jeszcze nie zmieniałem.
 
-Zasada planu: **każda publikacja prowadzi do artykułu na stronie**. W fazie uderzenia jeden artykuł dostaje dwa dni: cztery rolki i dwie grafiki.
+Zasada planu: **od 24 grudnia każda publikacja prowadzi do artykułu na stronie**. W fazie uderzenia jeden artykuł dostaje dwa dni: cztery rolki i dwie grafiki. Publikacje sprzed 24 grudnia zbierają obserwujących.
 
 ## Najpierw: co wymaga Twojej decyzji
 
-1. **Dni 20–23 grudnia.** Nie podałeś rytmu na te cztery dni. Przyjąłem jedną publikację dziennie jako rozbieg.
+1. **Dni 14–23 grudnia.** Przed 20 grudnia dodałem pięć publikacji: trzy rolki i dwie grafiki, od poniedziałku 14 grudnia. Wcześniej się nie da, bo nic nie jest jeszcze wyprodukowane. Na 20–23 grudnia przyjąłem jedną publikację dziennie. Jedna z rolek (P2) wymaga, żebyście nagrali się telefonem.
 2. **Godziny.** Przyjąłem 9:00 (rolka edukacyjna), 13:00 (grafika), 19:00 (rolka „Co robimy”). W święta ludzie przeglądają telefon rano i wieczorem.
 3. **Faza po 4 stycznia.** Na 11 dni uderzenia zużywamy wszystkie pięć artykułów. Żeby potem co drugi dzień wychodziła rolka powiązana z artykułem, potrzebne są nowe artykuły: proponuję cztery, po jednym na tydzień, do 31 stycznia (sekcja 5).
 4. **Adres strony i codzienne budowanie.** W `site.config.mjs` wciąż jest `https://example.com`. Domena musi działać przed 24 grudnia. Artykuł pojawia się na stronie dopiero przy zbudowaniu strony w dniu publikacji, a te dni wypadają w święta (24, 26, 28, 30 grudnia, 1 stycznia). Trzeba ustawić automatyczne budowanie raz dziennie.
@@ -74,11 +74,23 @@ Wszystkie publikacje z 24 grudnia – 3 stycznia trzeba ustawić z wyprzedzeniem
 
 Symbole: **S** – istniejąca grafika, **N** – nowa grafika, **E** – rolka edukacyjna (typ 2), **R** – rolka „Co robimy” (typ 1), **Z** – zwiastun.
 
+### Przed startem: 14–19 grudnia (5 publikacji, 13:00)
+
+Cel tych dni: zebrać pierwszych obserwujących, żeby 24 grudnia rolki miały do kogo trafić. Artykułów jeszcze nie ma na stronie, więc te publikacje wyjątkowo nie prowadzą do artykułu, tylko do profilu („Obserwuj”) i, kiedy domena już działa, do strony głównej.
+
+| Data | Publikacja | Typ | Stan |
+|---|---|---|---|
+| pon. 14.12 | **S1** Cześć, tu Mytome (grafika) | – | gotowa |
+| wt. 15.12 | **P1** Znowu to samo (rolka) | 1 | do produkcji |
+| czw. 17.12 | **P2** Kto za tym stoi: Maks i Antek (rolka nagrana telefonem) | 1 | do nagrania przez Was |
+| pt. 18.12 | **P3** Narzędzia AI pod jedną firmę (grafika) | 1 | do produkcji |
+| sob. 19.12 | **P4** Czy trzeba znać się na AI? (rolka, odcinek 0) | 2 | do produkcji |
+
 ### Rozbieg: 20–23 grudnia (jedna publikacja dziennie, 13:00)
 
 | Data | Publikacja | Stan |
 |---|---|---|
-| nd. 20.12 | **S1** Cześć, tu Mytome (grafika) | gotowa |
+| nd. 20.12 | **P5** Pytanie: co zabiera Twojemu zespołowi najwięcej czasu? (grafika) | do produkcji |
 | pon. 21.12 | **Z** Zwiastun: robot zapowiada serię (rolka, ok. 12 s) | do produkcji |
 | wt. 22.12 | **N0** Od 24 grudnia: 11 dni AI po ludzku (grafika) | do produkcji |
 | śr. 23.12 | **S4** Życzenia: mniej przepisywania w nowym roku (grafika) | gotowa |
@@ -99,7 +111,7 @@ Symbole: **S** – istniejąca grafika, **N** – nowa grafika, **E** – rolka 
 | sob. 2.01 | **E10** Czy AI to lepsza wyszukiwarka? | **N5** Czynności, nie stanowiska | **R10** Wystarczy gotowy program? | 3 mity |
 | nd. 3.01 | **E11** Dziesięć odcinków w pół minuty | **S8** Opisz jeden problem | **R11** Jedno pole, jedno zdanie | wszystkie |
 
-Razem w 11 dni: 22 rolki (11 edukacyjnych, 11 „Co robimy”) i 11 grafik. Z rozbiegiem: 23 rolki i 14 grafik.
+Razem w 11 dni: 22 rolki (11 edukacyjnych, 11 „Co robimy”) i 11 grafik. Od 14 grudnia do 3 stycznia: 26 rolek i 16 grafik.
 
 ### Po uderzeniu: 4–31 stycznia (na zmianę rolka i grafika, 12:00)
 
@@ -120,7 +132,7 @@ Artykuł pojawia się na stronie w dniu swojego wpisu.
 
 | Wpis | Było | Będzie |
 |---|---|---|
-| 1 – Cześć, tu Mytome | 10.12 | 20.12 |
+| 1 – Cześć, tu Mytome | 10.12 | 14.12 |
 | 2 – 5 zadań | 15.12 | 24.12 |
 | 3 – Chmura czy lokalnie | 17.12 | 26.12 |
 | 4 – Życzenia | 22.12 | 23.12 |
@@ -131,13 +143,14 @@ Artykuł pojawia się na stronie w dniu swojego wpisu.
 
 ### Harmonogram produkcji
 
-Wszystko na 20 grudnia – 3 stycznia musi być gotowe, zaakceptowane i zaplanowane do wtorku 22 grudnia.
+Publikacje sprzed startu muszą być gotowe do 13 grudnia, a wszystko na 20 grudnia – 3 stycznia gotowe, zaakceptowane i zaplanowane do wtorku 22 grudnia.
 
 | Termin | Co |
 |---|---|
 | do 10.12 | Twoje decyzje z początku dokumentu, w tym ocena głosu Oscar |
-| 9–13.12 | zwiastun, N0, pakiet „5 zadań” i „Chmura” (E2–E4, R1–R4, N1, N2) → akceptacja 13–14.12 |
-| 14–18.12 | pakiety „Test”, „Jak zacząć”, „3 mity” i finał (E5–E11, R5–R11, N3–N5) → akceptacja 18–19.12 |
+| 10–13.12 | publikacje sprzed startu: P1, P3, P4, P5 → akceptacja 13.12. Wy nagrywacie P2 do 16.12 |
+| 11–15.12 | zwiastun, N0, pakiet „5 zadań” i „Chmura” (E2–E4, R1–R4, N1, N2) → akceptacja 15–16.12 |
+| 15–18.12 | pakiety „Test”, „Jak zacząć”, „3 mity” i finał (E5–E11, R5–R11, N3–N5) → akceptacja 18–19.12 |
 | 19–22.12 | poprawki, opisy w trzech wersjach, ustawienie publikacji w narzędziu, domena, automatyczne budowanie strony |
 | 22.12–3.01 | cztery nowe artykuły i scenariusze na styczeń |
 
@@ -159,7 +172,60 @@ Wszystko na 20 grudnia – 3 stycznia musi być gotowe, zaakceptowane i zaplanow
 
 ---
 
+### Przed startem
+
+**S1 (pon. 14.12)** – istniejąca grafika `01-czesc-tu-mytome.png`. Jeśli zdążycie zrobić wspólne zdjęcie, lepiej użyć go zamiast grafiki.
+
+**P1 (wt. 15.12) – „Znowu to samo”** · rolka typu 1, bez robota, ok. 18 s
+
+| # | Obraz | Napis na ekranie | Lektor |
+|---|---|---|---|
+| 1 | Zegar pokazuje 8:05, otwiera się okno poczty | Poniedziałek, 8:05. *Znowu to samo.* | Poniedziałek, ósma pięć. Znowu to samo. |
+| 2 | Trzy szybkie ujęcia jedno po drugim: mail → tabela, kopiuj → wklej, ta sama odpowiedź wysyłana trzeci raz | Przepisz. Wklej. Odpowiedz na *to samo pytanie*. | Przepisz zamówienie. Wklej do tabeli. Odpowiedz na to samo pytanie. |
+| 3 | Wskazówki zegara przyspieszają, stos zadań nie maleje | Tak znikają *godziny* Twojego zespołu. | Tak znikają godziny Twojego zespołu. |
+| 4 | Logo Mytome | Budujemy narzędzia AI, które *biorą to na siebie*. | W Mytome budujemy narzędzia AI, które biorą to na siebie. |
+| 5 | Kartka z kalendarza „24” | Od 24 grudnia pokazujemy jak. *Obserwuj.* | Od dwudziestego czwartego grudnia pokazujemy, jak. Obserwuj. |
+
+**P2 (czw. 17.12) – „Kto za tym stoi”** · rolka typu 1, nagrana telefonem przez Was, ok. 20 s, bez lektora
+
+Pion, w jasnym miejscu, obaj w kadrze, telefon na wysokości oczu. Mówicie do kamery, napisy dodaję w montażu. Jedno ujęcie wystarczy, nie musi być idealne: chodzi o to, żeby było widać ludzi.
+
+| # | Kto | Co mówi | Napis na ekranie |
+|---|---|---|---|
+| 1 | Antek | Cześć, jestem Antek. | Antek · buduje narzędzia |
+| 2 | Maks | A ja Maks. Razem prowadzimy Mytome. | Maks · rozmawia z klientami |
+| 3 | Antek | Budujemy narzędzia AI dla małych firm. Takie, które wyręczają zespół z powtarzalnej roboty. | Narzędzia AI dla *małych firm* |
+| 4 | Maks | Każde robimy pod jedną firmę i jej sposób pracy. | Każde *pod jedną firmę* |
+| 5 | obaj | Od 24 grudnia codziennie pokazujemy, jak to działa. Bez żargonu. | Od 24 grudnia. *Obserwuj.* |
+
+Jeśli nie chcecie się nagrywać, zastępuję tę rolkę animacją z Waszym zdjęciem i lektorem, z tym samym tekstem.
+
+**P3 (pt. 18.12) – „Narzędzia AI pod jedną firmę”** · grafika typu 1, motyw grafit, układ z listą
+
+- Etykieta: Co robimy
+- Nagłówek: Narzędzia AI *pod jedną firmę*
+- Lista: 1. Rozmawiamy z Twoim zespołem · 2. Budujemy pod Twój proces · 3. Wdrażamy i zostajemy
+
+**P4 (sob. 19.12) – „Czy trzeba znać się na AI?”** · rolka typu 2 z robotem, odcinek 0, ok. 18 s
+
+| # | Obraz | Napis na ekranie | Lektor |
+|---|---|---|---|
+| 1 | Robot macha | Czy trzeba *znać się na AI*, żeby z niej korzystać? | Czy trzeba znać się na AI, żeby z niej korzystać? |
+| 2 | Robot się zastanawia, nowy rekwizyt: samochód z otwartą maską | Nie. Nie znasz silnika, a *jeździsz autem*. | Nie. Nie musisz znać silnika, żeby jeździć autem. |
+| 3 | Robot tłumaczy, rekwizyt: trzy punkty zapalają się po kolei | Wystarczy wiedzieć: *co umie, czego nie umie* i jak ją poprosić. | Wystarczy wiedzieć, co umie, czego nie umie i jak ją poprosić. |
+| 4 | Robot się cieszy | Tego uczę w serii *AI po ludzku*. | Tego uczę w serii AI po ludzku. |
+| 5 | Robot macha, kartka z kalendarza „24” | Start 24 grudnia. *Obserwuj Mytome.* | Start dwudziestego czwartego grudnia. Obserwuj Mytome. |
+
+---
+
 ### Rozbieg
+
+**P5 (nd. 20.12) – pytanie do widzów** · grafika, motyw kreda, układ z listą
+
+- Etykieta: Pytanie do Ciebie
+- Nagłówek: Co zabiera Twojemu zespołowi *najwięcej czasu*?
+- Lista: 1. Przepisywanie zamówień · 2. Faktury i dokumenty · 3. Oferty i wyceny · 4. Te same pytania klientów
+- Opis: prośba o numer w komentarzu. Na Instagramie to samo jako ankieta w relacji. Odpowiedzi podpowiedzą, od którego tematu zacząć styczeń.
 
 **Z (pon. 21.12) – zwiastun serii** · rolka, ok. 12 s
 
@@ -500,8 +566,10 @@ Opis łączy z artykułem: z narzędziem w firmie jest tak samo, pierwsze tygodn
 | Rolki „Co robimy” R1–R11 | 11 | nowe sceny „ekran pracy” w silniku filmów + wspólna plansza końcowa |
 | Rolki edukacyjne E2–E11 | 10 | ten sam silnik co odcinek 1; kilkanaście nowych rekwizytów |
 | Zwiastun Z | 1 | robot, trzy sceny |
-| Grafiki N0–N5 | 6 | pięć w istniejących układach, N1 wymaga nowego układu dwóch kolumn |
-| Opisy: 29 nowych publikacji | 29 × Instagram i Facebook + 12 × LinkedIn | piszę przy produkcji |
+| Rolki sprzed startu P1, P4 | 2 | P1 w stylu „ekran pracy”, P4 z robotem |
+| Rolka P2 „Kto za tym stoi” | 1 | nagrywacie telefonem, ja dodaję napisy i montuję |
+| Grafiki N0–N5, P3, P5 | 8 | siedem w istniejących układach, N1 wymaga nowego układu dwóch kolumn |
+| Opisy: 34 nowe publikacje | 34 × Instagram i Facebook + 17 × LinkedIn | piszę przy produkcji |
 | Relacje na Instagramie z linkiem do artykułu | 5 | kadr z grafiki zapowiadającej + naklejka linku |
 | Wspólne zdjęcie Maksa i Antka do S1 | 1 | opcjonalnie; zadziała lepiej niż grafika |
 
@@ -523,7 +591,7 @@ Przegląd wyników 4 stycznia: które rolki ludzie oglądali do końca i które 
 
 Budżet nie został podany. Plan zakłada 0 zł na reklamę.
 
-- **Lektor.** ElevenLabs liczy jeden kredyt za znak. Konto (plan darmowy) ma 10 000 kredytów miesięcznie, zużyte jest 986, odnowienie nastąpi 8 stycznia. Zostaje 9014. Lektor w 22 nowych filmach (21 rolek i zwiastun) ma razem ok. 5980 znaków, licząc wspólną planszę końcową nagraną raz. Po nagraniu wszystkiego zostaje ok. 3000 kredytów: na poprawki i na dwie rolki z 4 i 6 stycznia, które wypadają jeszcze przed odnowieniem limitu.
+- **Lektor.** ElevenLabs liczy jeden kredyt za znak. Konto (plan darmowy) ma 10 000 kredytów miesięcznie, zużyte jest 986, odnowienie nastąpi 8 stycznia. Zostaje 9014. Lektor w 24 nowych filmach (23 rolki i zwiastun; P2 nagrywacie sami) ma razem ok. 6490 znaków, licząc wspólną planszę końcową nagraną raz. Po nagraniu wszystkiego zostaje ok. 2500 kredytów: na poprawki i na dwie rolki z 4 i 6 stycznia, które wypadają jeszcze przed odnowieniem limitu.
 - **Gdzie pieniądze dałyby najwięcej.** Promowanie w styczniu jednej, najlepiej oglądanej rolki „Co robimy” wśród właścicieli firm w promieniu ok. 30 km od Grodziska. Sensowny test to 300–500 zł. To decyzja właścicieli, nie element tego planu.
 
 ## 9. Ryzyka
@@ -531,17 +599,18 @@ Budżet nie został podany. Plan zakłada 0 zł na reklamę.
 | Ryzyko | Co robimy |
 |---|---|
 | W Wigilię i Boże Narodzenie mało kto myśli o firmie | Rano lekka rolka edukacyjna, sprzedażowa wieczorem. Rolki żyją dłużej niż dzień, więc zbierają widzów także po świętach. Zgłoszeń spodziewamy się po 4 stycznia |
-| 23 rolki i 6 grafik w dwa tygodnie to dużo do akceptowania | Dwie tury akceptacji (13–14 i 18–19 grudnia), poprawki do 22 grudnia. Jeśli coś nie zdąży, w pierwszej kolejności wypadają drugie dni pakietów (R2, R4, R6, R8, R10) |
+| 25 rolek i 8 grafik w dwa tygodnie to dużo do akceptowania | Trzy tury akceptacji (13, 15–16 i 18–19 grudnia), poprawki do 22 grudnia. Jeśli coś nie zdąży, w pierwszej kolejności wypadają drugie dni pakietów (R2, R4, R6, R8, R10) |
 | Limit lektora się skończy przed 8 stycznia | Krótkie teksty, wspólna plansza końcowa, poprawki nagrywane po jednej scenie. W ostateczności płatny plan ElevenLabs albo część rolek tylko z napisami i dźwiękami |
 | Artykuł nie pojawi się na stronie w święta | Automatyczne budowanie strony raz dziennie, ustawione i sprawdzone przed 22 grudnia |
 | Trzy publikacje dziennie zmęczą obserwujących | Dwa wyraźnie różne typy i stałe godziny. LinkedIn dostaje jedną publikację dziennie |
 | Brak dowodów (opinii, wdrożeń) | Nie podajemy liczb ani obietnic. Pierwsze demo wchodzi do kalendarza na styczeń |
 | Głos Oscar nie przejdzie oceny | Decyzja do 10 grudnia. Zmiana głosu oznacza ponowne nagranie odcinka 1 (465 znaków) |
+| Publikacje sprzed startu nie zdążą na 14 grudnia | Zależą od decyzji do 10 grudnia. Jeśli się przesuną, zaczynamy od S1 i P3 (grafiki), a rolki dochodzą, gdy będą gotowe |
 
 ## 10. Następne kroki
 
-1. Twoje decyzje z początku dokumentu, najpilniej: ocena głosu Oscar, rytm 20–23 grudnia, godziny.
+1. Twoje decyzje z początku dokumentu, najpilniej: ocena głosu Oscar, publikacje na 14–23 grudnia, godziny.
 2. Po zgodzie przenoszę nowe daty do `posty.json`, `harmonogram.csv` i `content-calendar.md`.
-3. Produkcja w dwóch turach (sekcja 5) i akceptacja 13–14 oraz 18–19 grudnia.
+3. Produkcja w trzech turach (sekcja 5) i akceptacja 13, 15–16 oraz 18–19 grudnia.
 4. Domena, automatyczne budowanie strony i statystyki przed 22 grudnia.
 5. Cztery nowe artykuły i scenariusze na styczeń w czasie, gdy trwa faza uderzenia.

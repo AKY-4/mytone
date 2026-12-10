@@ -202,7 +202,7 @@
     return new Blob([dane], { type: 'audio/wav' });
   }
 
-  // glosy: [{ url, t }] – pliki lektora i chwila startu każdego z nich
+  // glosy: [{ url, t, moc }] – pliki lektora, chwila startu każdego z nich i opcjonalne podbicie głośności
   // kulminacja: chwila puenty (do niej muzyka narasta); sciezka: 'muzyka' albo 'glos' – tylko ta warstwa, do sprawdzenia
   async function renderuj({ czas, zdarzenia, glosy, kulminacja = 0, sciezka }) {
     const ac = new OfflineAudioContext(2, Math.ceil(czas * SR), SR);
@@ -224,7 +224,7 @@
       let szczyt = 0; const probki = bufor.getChannelData(0);
       for (let i = 0; i < probki.length; i++) szczyt = Math.max(szczyt, Math.abs(probki[i]));
       const src = ac.createBufferSource(), g = ac.createGain();
-      src.buffer = bufor; g.gain.value = 0.85 / (szczyt || 1);
+      src.buffer = bufor; g.gain.value = (0.85 / (szczyt || 1)) * (glos.moc ?? 1);
       src.connect(g).connect(tylko(torGlosu, 'glos')); src.start(glos.t);
       // Muzyka ustępuje lektorowi i wraca w przerwach
       const koniec = glos.t + bufor.duration;

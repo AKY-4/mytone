@@ -231,7 +231,135 @@
         });
         ctx.globalAlpha = 1;
       },
+      // Ręczna robota: mail u góry, tabela na dole, komórki wypełniają się powoli, jedna z literówką.
+      przepisywanie(lokalny, wyjscie) {
+        const wejscie = easeOut((lokalny - 0.3) / 0.5), x = 590 + (1 - wejscie) * 80, y = 960, alfa = wejscie * wyjscie;
+        zamowienie(x, y, alfa);
+        strzalka(x + 197, y + 198, alfa, lokalny);
+        tabela(x, y + 250, alfa, (i, j) => {
+          const od = [0.6, 2.0, 3.5][i] + j * 0.28, k = clamp((lokalny - od) / 0.5); // wiersze wchodzą razem z kolejnymi zdaniami lektora
+          const pomylka = i === 1 && j === 2 && lokalny > od + 0.5;
+          return { k, kolor: pomylka ? K.alarm : null, drga: pomylka ? Math.sin(lokalny * 30) * 3 * clamp(1 - (lokalny - od - 0.5) / 0.6) : 0 };
+        });
+        ctx.globalAlpha = 1;
+      },
+      // To samo z narzędziem: miętowa linia czyta mail, tabela wypełnia się naraz, na końcu znaczek „gotowy wpis”.
+      gotowyWpis(lokalny, wyjscie) {
+        const wejscie = easeOut((lokalny - 0.3) / 0.5), x = 590 + (1 - wejscie) * 80, y = 960, alfa = wejscie * wyjscie;
+        zamowienie(x, y, alfa);
+        const skan = clamp((lokalny - 1.0) / 0.7);
+        if (skan > 0 && skan < 1) {
+          ctx.globalAlpha = alfa * 0.22; ctx.fillStyle = K.mieta; rr(x + 8, y + 8, 378, 174 * skan, 22); ctx.fill();
+          ctx.globalAlpha = alfa; rr(x + 8, y + 8 + 174 * skan - 4, 378, 8, 4); ctx.fill();
+        }
+        strzalka(x + 197, y + 198, alfa, lokalny * 3);
+        tabela(x, y + 250, alfa, () => ({ k: easeOut((lokalny - 2.4) / 0.3), kolor: K.morska, drga: 0 }));
+        const k = easeBack((lokalny - 3.1) / 0.45);
+        if (lokalny > 3.1) {
+          ctx.save(); ctx.font = '800 38px Nunito';
+          const napis = 'gotowy wpis', w = ctx.measureText(napis).width + 118;
+          ctx.translate(x + 197, y + 566); ctx.scale(k, k); ctx.globalAlpha = clamp(k) * wyjscie;
+          ctx.fillStyle = K.morska; rr(-w / 2, -40, w, 80, 40); ctx.fill();
+          ctx.strokeStyle = K.bialy; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(-w / 2 + 34, 0); ctx.lineTo(-w / 2 + 48, 14); ctx.lineTo(-w / 2 + 72, -14); ctx.stroke();
+          ctx.fillStyle = K.bialy; ctx.textAlign = 'left'; ctx.fillText(napis, -w / 2 + 90, 13);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+      },
+      // Zegar przy głowie robota: wskazówki pędzą, godziny uciekają.
+      zegar(lokalny, wyjscie, p) {
+        if (lokalny < 0.4) return;
+        const k = easeBack((lokalny - 0.4) / 0.5), m = p.skala / BAZA.skala, r = 108;
+        ctx.save(); ctx.globalAlpha = clamp(k) * wyjscie;
+        ctx.translate(p.x + 278 * m, PODLOGA - 290 * p.skala); ctx.scale(k * m, k * m);
+        ctx.shadowColor = 'rgba(46,55,66,0.16)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+        ctx.fillStyle = K.bialy; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.strokeStyle = K.grafit; ctx.lineWidth = 10; ctx.stroke();
+        ctx.fillStyle = K.staw;
+        for (let i = 0; i < 12; i++) { ctx.save(); ctx.rotate((i * Math.PI) / 6); rr(-3, -r + 16, 6, i % 3 ? 12 : 22, 3); ctx.fill(); ctx.restore(); }
+        const obrot = (lokalny - 0.4) * 5.2; // duża wskazówka: prawie pełny obrót na sekundę
+        ctx.lineCap = 'round';
+        ctx.save(); ctx.rotate(obrot / 12 + 0.9); ctx.strokeStyle = K.grafit; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -50); ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.rotate(obrot); ctx.strokeStyle = K.alarm; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -78); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = K.grafit; ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      },
+      // Karta z listą z danych sceny (scena.wiersze: [nazwa, znaczek, kiedy]). Przy wierszu może wskoczyć znaczek, np. „AI” albo „Ty”.
+      lista(lokalny, wyjscie, p, akcent, scena) {
+        const wiersze = scena.wiersze, h = 112 + wiersze.length * 104;
+        const wejscie = easeOut((lokalny - 0.3) / 0.5), x = 590 + (1 - wejscie) * 80, y = 1500 - h, alfa = wejscie * wyjscie;
+        karta(x, y, 394, h, alfa);
+        ctx.fillStyle = K.grafit; ctx.font = '700 36px Oxanium'; ctx.textAlign = 'left'; ctx.fillText(scena.listaTytul ?? 'Zadania', x + 36, y + 70);
+        wiersze.forEach(([nazwa, znaczek, kiedy], i) => {
+          const ry = y + 100 + i * 104, k = znaczek ? easeOut((lokalny - kiedy) / 0.35) : 0, ludzki = znaczek === 'Ty';
+          ctx.globalAlpha = alfa;
+          ctx.fillStyle = mix('#f7f6f3', ludzki ? '#e9ebee' : '#d9f4f1', k); rr(x + 20, ry, 354, 88, 18); ctx.fill();
+          ctx.strokeStyle = mix(K.linia, ludzki ? K.grafit : K.morska, k); ctx.lineWidth = 3 + 2 * k; rr(x + 20, ry, 354, 88, 18); ctx.stroke();
+          ctx.fillStyle = K.grafit; ctx.font = '800 29px Nunito'; ctx.textAlign = 'left'; ctx.fillText(nazwa, x + 40, ry + 54);
+          if (znaczek && lokalny > kiedy) {
+            const skok = easeBack((lokalny - kiedy) / 0.4);
+            ctx.save(); ctx.font = '800 26px Nunito';
+            const w = ctx.measureText(znaczek).width + 36;
+            ctx.translate(x + 362 - w / 2, ry + 44); ctx.scale(skok, skok); ctx.globalAlpha = clamp(skok) * alfa;
+            ctx.fillStyle = ludzki ? K.grafit : K.morska; rr(-w / 2, -24, w, 48, 24); ctx.fill();
+            ctx.fillStyle = K.bialy; ctx.textAlign = 'center'; ctx.fillText(znaczek, 0, 9);
+            ctx.restore();
+          }
+        });
+        ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+      },
+      // Kartka z kalendarza z dniem z danych sceny (scena.kartka).
+      kartka(lokalny, wyjscie, p, akcent, scena) {
+        if (lokalny < 0.4) return;
+        const k = easeBack((lokalny - 0.4) / 0.5);
+        ctx.save(); ctx.translate(787, 1250 + Math.sin(lokalny * 2.2) * 6); ctx.rotate(0.05 * k); ctx.scale(k, k);
+        karta(-170, -200, 340, 400, clamp(k) * wyjscie);
+        ctx.fillStyle = K.alarm; rr(-170, -200, 340, 100, [28, 28, 0, 0]); ctx.fill();
+        ctx.fillStyle = K.bialy; ctx.font = '800 38px Nunito'; ctx.textAlign = 'center'; ctx.letterSpacing = '5px'; ctx.fillText('GRUDZIEŃ', 2, -136); ctx.letterSpacing = '0px';
+        ctx.fillStyle = K.grafit; ctx.font = '700 230px Oxanium'; ctx.fillText(String(scena.kartka), 0, 142);
+        ctx.restore(); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+      },
     };
+
+    // Wspólne części rekwizytów „ekran pracy”
+    function zamowienie(x, y, alfa) {
+      karta(x, y, 394, 190, alfa);
+      ctx.strokeStyle = K.morska; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      rr(x + 34, y + 36, 56, 40, 8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 36, y + 40); ctx.lineTo(x + 62, y + 60); ctx.lineTo(x + 88, y + 40); ctx.stroke();
+      ctx.fillStyle = K.grafit; ctx.font = '700 34px Oxanium'; ctx.textAlign = 'left'; ctx.fillText('Zamówienie', x + 108, y + 68);
+      pasek(x + 36, y + 106, 270); pasek(x + 36, y + 140, 190, 0.16);
+    }
+    function strzalka(x, y, alfa, faza) {
+      ctx.globalAlpha = alfa; ctx.strokeStyle = K.staw; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.setLineDash([8, 12]); ctx.lineDashOffset = -faza * 26;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 34); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      ctx.beginPath(); ctx.moveTo(x - 12, y + 26); ctx.lineTo(x, y + 40); ctx.lineTo(x + 12, y + 26); ctx.stroke();
+    }
+    // komorka(i, j) → { k: wypełnienie 0–1, kolor: null albo kolor wyróżnienia, drga: przesunięcie w px }
+    function tabela(x, y, alfa, komorka) {
+      karta(x, y, 394, 290, alfa);
+      ctx.fillStyle = K.grafit; ctx.font = '700 34px Oxanium'; ctx.textAlign = 'left'; ctx.fillText('Tabela', x + 36, y + 64);
+      const szer = [150, 96, 60];
+      [0, 1, 2].forEach((i) => {
+        const ry = y + 96 + i * 60;
+        ctx.globalAlpha = alfa; ctx.fillStyle = K.linia; ctx.fillRect(x + 28, ry, 338, 3);
+        let cx = x + 36;
+        szer.forEach((w, j) => {
+          const { k, kolor, drga } = komorka(i, j);
+          if (k > 0) {
+            ctx.globalAlpha = alfa * (kolor ? 0.85 : 1);
+            if (kolor) { ctx.fillStyle = kolor; rr(cx + drga, ry + 22, (w - 8 * i * (j === 0 ? 1 : 0)) * k, 18, 9); ctx.fill(); }
+            else pasek(cx, ry + 22, (w - 8 * i * (j === 0 ? 1 : 0)) * k, 0.34, 18);
+          }
+          cx += w + 20;
+        });
+      });
+      ctx.globalAlpha = alfa;
+    }
 
     // ── Jedna klatka ──
     function klatka(t) {
@@ -303,7 +431,7 @@
         rysujTekst(ukladPod, fontPod, MARGINES, y + rozmiarPod * 1.4, rozmiarPod * 1.32, scena.hook ? tekst : drugi, akcent, lokalny, scena.podOd ?? 0.3 + uklad.linie.length * 0.16, wyjscie);
       }
 
-      if (scena.rekwizyt) REKWIZYTY[scena.rekwizyt](lokalny - (scena.rekwizytOd ?? 0), wyjscie * (scena.rekwizytDo === undefined ? 1 : clamp((scena.rekwizytDo - lokalny) / 0.12)), p, akcent);
+      if (scena.rekwizyt) REKWIZYTY[scena.rekwizyt](lokalny - (scena.rekwizytOd ?? 0), wyjscie * (scena.rekwizytDo === undefined ? 1 : clamp((scena.rekwizytDo - lokalny) / 0.12)), p, akcent, scena);
       const podskok = odStempla >= 0 && odStempla < 0.3 ? -52 * Math.sin((Math.PI * odStempla) / 0.3) : 0;
       robot(p, t, ciemne, (scena.hook ? (1 - easeBack(lokalny / 0.5)) * 1100 : 0) + podskok);
       if (odStempla >= 0 && odStempla < 0.16) { ctx.fillStyle = `rgba(255,255,255,${0.32 * (1 - odStempla / 0.16)})`; ctx.fillRect(-60, -60, W + 120, H + 120); }
@@ -322,13 +450,19 @@
       kroki: [[0.9, 'tik'], [1.45, 'tik'], [2.0, 'tik']],
       przyklady: [[0.5, 'tik'], [1.0, 'tik'], [1.5, 'tik'], [3.3, 'pop']],
       faktura: [[2.0, 'tik'], [3.0, 'tik']],
+      przepisywanie: [[0.6, 'tik'], [2.0, 'tik'], [3.5, 'tik']],
+      gotowyWpis: [[1.0, 'szum'], [2.4, 'tik'], [3.1, 'pop']],
+      zegar: [[0.6, 'tik'], [1.0, 'tik'], [1.4, 'tik'], [1.8, 'tik'], [2.2, 'tik'], [2.6, 'tik'], [3.0, 'tik']],
+      lista: (scena) => scena.wiersze.filter((w) => w[1]).map((w) => [w[2], w[1] === 'Ty' ? 'pop' : 'tik']),
+      kartka: [[0.4, 'pop']],
     };
+    const zdarzeniaRekwizytu = (scena) => { const z = ZDARZENIA[scena.rekwizyt] ?? []; return typeof z === 'function' ? z(scena) : z; };
     const zdarzenia = () => sceny.flatMap((scena, i) => [
       ...(i > 0 ? [{ t: scena.t - 0.12, typ: 'szum' }] : []),
       ...(scena.hook ? [{ t: scena.t + 0.02, typ: 'uderzenie' }] : []),
       ...(scena.stempel ? [{ t: scena.t + scena.stempelOd, typ: 'blad' }] : []),
       ...(scena.poza === 'gotowe' ? [{ t: scena.t + 0.35, typ: 'dzwonek' }] : []),
-      ...(ZDARZENIA[scena.rekwizyt] ?? []).map(([kiedy, typ]) => ({ t: scena.t + (scena.rekwizytOd ?? 0) + kiedy, typ })),
+      ...zdarzeniaRekwizytu(scena).map(([kiedy, typ]) => ({ t: scena.t + (scena.rekwizytOd ?? 0) + kiedy, typ })),
     ]);
     // Kulminacja: scena z puentą (poza „gotowe”). Do niej muzyka buduje napięcie, w niej je rozładowuje.
     const kulminacja = sceny.find((scena) => scena.poza === 'gotowe')?.t ?? czas * 0.7;

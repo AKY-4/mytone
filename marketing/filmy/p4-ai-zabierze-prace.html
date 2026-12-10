@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mytome – AI zabierze Ci pracę</title>
+<style>
+@font-face{font-family:Oxanium;src:url("../../public/fonts/oxanium-latin-wght-normal.woff2") format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Oxanium;src:url("../../public/fonts/oxanium-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 800;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Nunito;src:url("../../public/fonts/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Nunito;src:url("../../public/fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 1000;unicode-range:U+0100-02BA,U+1E00-1E9F}
+html,body{margin:0;height:100%;background:#1b2128}
+body{display:grid;place-items:center}
+canvas{height:100vh;max-width:100vw;aspect-ratio:9/16;object-fit:contain;display:block;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="film" aria-label="Animowany film: robot Mytome pokazuje, które zadania przejmuje AI, a które zostają u ludzi. Kliknij, żeby zatrzymać albo wznowić."></canvas>
+<script src="p4-ai-zabierze-prace.dane.js"></script>
+<script src="dzwiek.js"></script>
+<script src="silnik.js"></script>
+<script>
+(async () => {
+  const odcinek = globalThis.ODCINEK;
+  const START_GLOSU = 0.35, ODDECH = 0.75; // lektor zaczyna chwilę po wejściu sceny, a scena trwa chwilę po nim
+
+  // Nagrania lektora powstają w eksport.mjs. Przy otwarciu pliku prosto z dysku ich nie ma, wtedy film jest niemy.
+  let nagrania = [];
+  try { nagrania = await (await fetch(`glos/${odcinek.nazwa}/glos.json`)).json(); } catch { /* podgląd bez dźwięku */ }
+  const startGlosu = (scena) => scena.startGlosu ?? START_GLOSU;
+  odcinek.sceny.forEach((scena, i) => { if (nagrania[i]) scena.d = Math.max(scena.d, startGlosu(scena) + nagrania[i].czas + (scena.oddech ?? ODDECH)); });
+
+  const film = Film(document.getElementById('film'), odcinek);
+  const glosy = film.sceny.flatMap((scena, i) => (nagrania[i] ? [{ url: `glos/${odcinek.nazwa}/${nagrania[i].plik}`, t: scena.t + startGlosu(scena), moc: scena.glosnosc ?? 1 }] : []));
+  await film.fonty();
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) film.klatka(Number(q.get('t')));
+  else if (q.has('eksport')) film.eksport(odcinek.nazwa, glosy, { tylkoDzwiek: q.get('eksport') === 'dzwiek', sciezka: q.get('sciezka') || undefined });
+  else film.graj();
+})();
+</script>
+</body>
+</html>

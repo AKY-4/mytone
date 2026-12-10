@@ -17,3 +17,6 @@ marketing/filmy/*.mp4
 marketing/filmy/*.webm
 marketing/filmy/*.wav
 marketing/filmy/glos/
+
+# Surowe generacje z Higgsfield (duże pliki); w repo zostają ilustracje po poprawce kolorów
+marketing/grafiki/tla/*-generacja.png

@@ -1,18 +1,20 @@
 # Plan kampanii w mediach społecznościowych – Mytome
 
-Wersja 4, stan na 9 grudnia 2026. Pierwsze publikacje 14 grudnia, start 20 grudnia, najmocniejsze uderzenie 23 grudnia – 3 stycznia: codziennie dwie rolki, jedna edukacyjna dla osób, które nigdy nie używały AI, i jedna o wdrożeniach AI w firmach.
+Wersja 5, stan na 9 grudnia 2026. Pierwsze publikacje 13 grudnia, najmocniejsze uderzenie 23 grudnia – 3 stycznia: codziennie dwie rolki, jedna edukacyjna dla osób, które nigdy nie używały AI, i jedna o wdrożeniach AI w firmach.
 
-To propozycja do zatwierdzenia: nic z tego planu nie jest jeszcze wyprodukowane ani zaplanowane w żadnym narzędziu (poza ośmioma istniejącymi grafikami, rolką P1 i plikiem odcinka 1). Dat w `posty.json` i w kalendarzu jeszcze nie zmieniałem.
+**Stan na 9 grudnia: produkcja fazy uderzenia (23 grudnia – 3 stycznia) jest wstrzymana.** Na razie pracujemy tylko na pięciu rolkach i pięciu grafikach na 13–22 grudnia, które są gotowe. Rolki E0–E11 i R0–R11 zostają w planie jako scenariusze, ale nie nagrywamy ich ani nie montujemy, dopóki nie zapadnie decyzja. Kredyty lektora (zostało 6055) czekają na tę decyzję.
+
+To propozycja do zatwierdzenia: nic z tego planu nie jest jeszcze wyprodukowane ani zaplanowane w żadnym narzędziu (poza ośmioma istniejącymi grafikami, pięcioma rolkami i pięcioma grafikami sprzed startu oraz plikiem odcinka 1). Dat w `posty.json` i w kalendarzu jeszcze nie zmieniałem.
 
 Zasada planu: **od 24 grudnia każda publikacja prowadzi do artykułu na stronie**. W fazie uderzenia jeden artykuł dostaje dwa dni: cztery rolki i dwie grafiki. Publikacje sprzed 23 grudnia zbierają obserwujących, a 23 grudnia otwiera uderzenie dwiema rolkami, które jeszcze nie mają artykułu.
 
 ## Najpierw: co wymaga Twojej decyzji
 
-1. **Dni 14–23 grudnia.** Przed 20 grudnia dodałem pięć publikacji: trzy rolki i dwie grafiki, od poniedziałku 14 grudnia. Wcześniej się nie da, bo nic nie jest jeszcze wyprodukowane. Na 20–22 grudnia przyjąłem jedną publikację dziennie. Jedna z rolek (P2) wymaga, żebyście nagrali się telefonem.
+1. **Dni 13–22 grudnia.** Jest gotowych pięć rolek i pięć grafik z krzykliwym hookiem, po jednej publikacji dziennie od niedzieli 13 grudnia. Czekają na Waszą akceptację, przede wszystkim na odsłuch lektora. Do wyboru zostaje rolka nagrana przez Was telefonem.
 2. **Godziny.** Przyjąłem 9:00 (rolka edukacyjna), 13:00 (grafika), 19:00 (rolka „Co robimy”). W święta ludzie przeglądają telefon rano i wieczorem.
 3. **Faza po 4 stycznia.** Na 12 dni uderzenia zużywamy wszystkie pięć artykułów. Żeby potem co drugi dzień wychodziła rolka powiązana z artykułem, potrzebne są nowe artykuły: proponuję cztery, po jednym na tydzień, do 31 stycznia (sekcja 5).
 4. **Adres strony i codzienne budowanie.** W `site.config.mjs` wciąż jest `https://example.com`. Domena musi działać przed 23 grudnia. Artykuł pojawia się na stronie dopiero przy zbudowaniu strony w dniu publikacji, a te dni wypadają w święta (24, 26, 28, 30 grudnia, 1 stycznia). Trzeba ustawić automatyczne budowanie raz dziennie.
-5. **Robot tylko w edukacji.** Proponuję rolki typu 1 bez robota. Widz od razu odróżnia wtedy „lekcję” od „oferty”.
+5. **Robot w rolkach „Co robimy”.** Wszystkie rolki sprzed startu są z robotem i stemplem. Do decyzji, czy rolki R w fazie uderzenia robimy tak samo, czy zgodnie z wcześniejszą propozycją bez robota („ekran pracy”), żeby widz odróżniał „lekcję” od „oferty”.
 6. **Seria z robotem.** Do potwierdzenia: imię robota, lista dwunastu odcinków (E0–E11) i ocena głosu Oscar w rolce P1. Ocena głosu jest potrzebna najwcześniej, bo od niej zależą wszystkie kolejne nagrania.
 7. **LinkedIn.** Proponuję tam jedną publikację dziennie (rolkę „Co robimy”), a pełne trzy dziennie tylko na Instagramie i Facebooku.
 8. **Sformułowania.** Scenariusze używają zdań z artykułów. Nadal czekają na potwierdzenie właścicieli: „bez własnego sprzętu”, „Dane nie opuszczają firmy”, „Nie sprzedajemy gotowych programów”.
@@ -72,27 +74,26 @@ Wszystkie publikacje z 23 grudnia – 3 stycznia trzeba ustawić z wyprzedzeniem
 
 ## 5. Kalendarz
 
-Symbole: **S** – istniejąca grafika, **N** – nowa grafika, **E** – rolka edukacyjna dla początkujących (typ 2), **R** – rolka „Co robimy” o wdrożeniach AI w firmach (typ 1), **Z** – zwiastun.
+Symbole: **S** – istniejąca grafika, **N** – nowa grafika, **G** i **P** – grafiki i rolki sprzed startu, **E** – rolka edukacyjna dla początkujących (typ 2), **R** – rolka „Co robimy” o wdrożeniach AI w firmach (typ 1), **Z** – zwiastun.
 
-### Przed startem: 14–19 grudnia (5 publikacji, 13:00)
+### Przed startem: 13–22 grudnia (jedna publikacja dziennie, 13:00)
 
-Cel tych dni: zebrać pierwszych obserwujących, żeby 23 grudnia rolki miały do kogo trafić. Artykułów jeszcze nie ma na stronie, więc te publikacje wyjątkowo nie prowadzą do artykułu, tylko do profilu („Obserwuj”) i, kiedy domena już działa, do strony głównej.
+Cel tych dni: zebrać pierwszych obserwujących, żeby 23 grudnia rolki miały do kogo trafić. Pięć rolek i pięć grafik na zmianę, każda z krzykliwym hookiem: pytanie, czerwony stempel i jedno zdanie odpowiedzi. Artykułów jeszcze nie ma na stronie, więc te publikacje prowadzą do profilu („Obserwuj”) i, kiedy domena już działa, do strony głównej.
 
-| Data | Publikacja | Typ | Stan |
+| Data | Publikacja | Hook | Stan |
 |---|---|---|---|
-| pon. 14.12 | **S1** Cześć, tu Mytome (grafika) | – | gotowa |
-| wt. 15.12 | **P1** Znowu to samo (rolka) | 1 | do produkcji |
-| czw. 17.12 | **P2** Kto za tym stoi: Maks i Antek (rolka nagrana telefonem) | 1 | do nagrania przez Was |
-| pt. 18.12 | **P3** Narzędzia AI pod jedną firmę (grafika) | 1 | do produkcji |
-| sob. 19.12 | **P4** Czy trzeba znać się na AI? (rolka, zapowiedź serii) | 2 | do produkcji |
+| nd. 13.12 | **G1** grafika | Kopiuj. Wklej. Kopiuj. Wklej. → **STOP** | gotowa |
+| pon. 14.12 | **P1** rolka „Zamówienia ręcznie?” | Ręcznie przepisujesz zamówienia z maili? → **DOŚĆ** | gotowa |
+| wt. 15.12 | **G2** grafika | Nie znasz się na AI? → **I DOBRZE** | gotowa |
+| śr. 16.12 | **P2** rolka „AI tylko dla korporacji?” | AI tylko dla korporacji? → **BZDURA** | gotowa |
+| czw. 17.12 | **G3** grafika z pytaniem | Co kradnie czas Twojemu zespołowi? | gotowa |
+| pt. 18.12 | **P3** rolka „Faktury ręcznie?” | Nadal wklepujesz faktury ręcznie? → **PO CO?** | gotowa |
+| sob. 19.12 | **G4** grafika | „U nas AI nie zadziała.” → **SPRAWDŹ** | gotowa |
+| nd. 20.12 | **P4** rolka „AI zabierze Ci pracę?” | AI zabierze Ci pracę? → **NIE** | gotowa |
+| pon. 21.12 | **G5** grafika | 12 dni. 24 rolki o AI. → **OD 23.12** | gotowa |
+| wt. 22.12 | **P5** rolka „Start jutro” | AI to dla Ciebie czarna magia? → **KONIEC** | gotowa |
 
-### Rozbieg: 20–22 grudnia (jedna publikacja dziennie, 13:00)
-
-| Data | Publikacja | Stan |
-|---|---|---|
-| nd. 20.12 | **P5** Pytanie: co zabiera Twojemu zespołowi najwięcej czasu? (grafika) | do produkcji |
-| pon. 21.12 | **Z** Zwiastun: robot zapowiada serię (rolka, ok. 12 s) | do produkcji |
-| wt. 22.12 | **N0** Od 23 grudnia: 12 dni AI po ludzku (grafika) | do produkcji |
+Poza tą dziesiątką zostają dwie publikacje do wyboru: istniejąca grafika **S1** „Cześć, tu Mytome” jako pierwszy, przypięty post na profilu (sob. 12.12) i rolka „Kto za tym stoi”, którą nagrywacie telefonem (scenariusz niżej). Wszystkie rolki i grafiki z tabeli czekają na Waszą akceptację.
 
 ### Uderzenie: 23 grudnia – 3 stycznia (2 rolki i grafika dziennie)
 
@@ -111,7 +112,7 @@ Cel tych dni: zebrać pierwszych obserwujących, żeby 23 grudnia rolki miały d
 | sob. 2.01 | **E10** Czy AI to lepsza wyszukiwarka? | **N5** Czynności, nie stanowiska | **R10** Wystarczy gotowy program? | 3 mity |
 | nd. 3.01 | **E11** Dziesięć odcinków w pół minuty | **S8** Opisz jeden problem | **R11** Jedno pole, jedno zdanie | wszystkie |
 
-Razem w 12 dni: 24 rolki (12 edukacyjnych, 12 „Co robimy”) i 12 grafik. Od 14 grudnia do 3 stycznia: 28 rolek i 16 grafik.
+Razem w 12 dni: 24 rolki (12 edukacyjnych, 12 „Co robimy”) i 12 grafik. Od 13 grudnia do 3 stycznia: 29 rolek i 17 grafik.
 
 ### Po uderzeniu: 4–31 stycznia (na zmianę rolka i grafika, 12:00)
 
@@ -132,7 +133,7 @@ Artykuł pojawia się na stronie w dniu swojego wpisu.
 
 | Wpis | Było | Będzie |
 |---|---|---|
-| 1 – Cześć, tu Mytome | 10.12 | 14.12 |
+| 1 – Cześć, tu Mytome | 10.12 | 12.12 (do wyboru) |
 | 2 – 5 zadań | 15.12 | 24.12 |
 | 3 – Chmura czy lokalnie | 17.12 | 26.12 |
 | 4 – Życzenia | 22.12 | 23.12 |
@@ -143,13 +144,13 @@ Artykuł pojawia się na stronie w dniu swojego wpisu.
 
 ### Harmonogram produkcji
 
-Publikacje sprzed startu muszą być gotowe do 13 grudnia, a wszystko na 20 grudnia – 3 stycznia gotowe, zaakceptowane i zaplanowane do wtorku 22 grudnia.
+Publikacje sprzed startu są gotowe i czekają na akceptację. Wszystko na 23 grudnia – 3 stycznia ma być gotowe, zaakceptowane i zaplanowane do wtorku 22 grudnia.
 
 | Termin | Co |
 |---|---|
 | do 10.12 | Twoje decyzje z początku dokumentu, w tym ocena głosu Oscar |
-| 10–13.12 | publikacje sprzed startu: P1, P3, P4, P5 → akceptacja 13.12. Wy nagrywacie P2 do 16.12 |
-| 11–15.12 | zwiastun, N0, otwarcie (E0, R0), pakiet „5 zadań” i „Chmura” (E2–E4, R1–R4, N1, N2) → akceptacja 15–16.12 |
+| do 12.12 | Wasza akceptacja pięciu rolek i pięciu grafik sprzed startu, ustawienie ich w narzędziu do planowania |
+| 11–15.12 | otwarcie (E0, R0), pakiet „5 zadań” i „Chmura” (E2–E4, R1–R4, N1, N2) → akceptacja 15–16.12 |
 | 15–18.12 | pakiety „Test”, „Jak zacząć”, „3 mity” i finał (E5–E11, R5–R11, N3–N5) → akceptacja 18–19.12 |
 | 19–22.12 | poprawki, opisy w trzech wersjach, ustawienie publikacji w narzędziu, domena, automatyczne budowanie strony |
 | 22.12–3.01 | cztery nowe artykuły i scenariusze na styczeń |
@@ -174,72 +175,100 @@ Publikacje sprzed startu muszą być gotowe do 13 grudnia, a wszystko na 20 grud
 
 ### Przed startem
 
-**S1 (pon. 14.12)** – istniejąca grafika `01-czesc-tu-mytome.png`. Jeśli zdążycie zrobić wspólne zdjęcie, lepiej użyć go zamiast grafiki.
+Wszystkie rolki tej fazy mają ten sam początek co rolka z rozmowy o filmach: pytanie widać od pierwszej klatki, lektor je wykrzykuje, w odpowiedź uderza czerwony stempel, robot kręci głową. Lektor Oscar, muzyka i dźwięki z silnika filmów. Dane każdej rolki są w `marketing/filmy/<nazwa>.dane.js`, grafiki w `marketing/grafiki-przed-startem.json`.
 
-**P1 (wt. 15.12) – „Znowu to samo”** · rolka typu 1, bez robota, ok. 18 s
+Od 10 grudnia każda z pięciu grafik ma ilustrację 3D z Higgsfield (Nano Banana Pro, bez napisów), a tekst, stempel i logo składa generator w fontach marki. Ilustracje: G1 kaskada skopiowanych arkuszy, G2 przedmioty z małej firmy, G3 zegar wciągający dokumenty, G4 lupa nad kartką ze znakiem „zrobione”, G5 kaskada kart wideo. Jak to powtórzyć:
 
-| # | Obraz | Napis na ekranie | Lektor |
-|---|---|---|---|
-| 1 | Zegar pokazuje 8:05, otwiera się okno poczty | Poniedziałek, 8:05. *Znowu to samo.* | Poniedziałek, ósma pięć. Znowu to samo. |
-| 2 | Trzy szybkie ujęcia jedno po drugim: mail → tabela, kopiuj → wklej, ta sama odpowiedź wysyłana trzeci raz | Przepisz. Wklej. Odpowiedz na *to samo pytanie*. | Przepisz zamówienie. Wklej do tabeli. Odpowiedz na to samo pytanie. |
-| 3 | Wskazówki zegara przyspieszają, stos zadań nie maleje | Tak znikają *godziny* Twojego zespołu. | Tak znikają godziny Twojego zespołu. |
-| 4 | Logo Mytome | Budujemy narzędzia AI, które *biorą to na siebie*. | W Mytome budujemy narzędzia AI, które biorą to na siebie. |
-| 5 | Kartka z kalendarza „24” | Od 24 grudnia pokazujemy jak. *Obserwuj.* | Od dwudziestego czwartego grudnia pokazujemy, jak. Obserwuj. |
+1. Wygenerować w Higgsfield kwadratową ilustrację na jednolitym tle motywu, zajmującą prawe 35–40% kadru, i zapisać ją jako `marketing/grafiki/tla/<nazwa>-generacja.png`.
+2. `node marketing/grafika-ai-marka.mjs grafiki/tla/<nazwa>-generacja.png grafiki/tla/<nazwa>-ilustracja.png --tlo=grafit|kreda|morska` wyrównuje tło i przesuwa kolory na paletę z brandbooka. Jeśli generacja ma napisy albo logo, `--bez-napisow` zostawia samą ilustrację.
+3. W pliku JSON grafiki dodać pole `tlo` (ewentualnie `tloPrzesun`, `naglowekRozmiar`, `podpisMax`, `podpisRozmiar`) i uruchomić `node marketing/grafiki.mjs marketing/grafiki-przed-startem.json`.
 
-**P2 (czw. 17.12) – „Kto za tym stoi”** · rolka typu 1, nagrana telefonem przez Was, ok. 20 s, bez lektora
+Stempel zostaje czerwony, tak jak w rolkach, mimo że brandbook nie ma czerwieni w palecie (decyzja Antka z 10 grudnia).
 
-Pion, w jasnym miejscu, obaj w kadrze, telefon na wysokości oczu. Mówicie do kamery, napisy dodaję w montażu. Jedno ujęcie wystarczy, nie musi być idealne: chodzi o to, żeby było widać ludzi.
+**G1 (nd. 13.12)** · grafika `przed-1-kopiuj-wklej.png`, motyw grafit
 
-| # | Kto | Co mówi | Napis na ekranie |
-|---|---|---|---|
-| 1 | Antek | Cześć, jestem Antek. | Antek · buduje narzędzia |
-| 2 | Maks | A ja Maks. Razem prowadzimy Mytome. | Maks · rozmawia z klientami |
-| 3 | Antek | Budujemy narzędzia AI dla małych firm. Takie, które wyręczają zespół z powtarzalnej roboty. | Narzędzia AI dla *małych firm* |
-| 4 | Maks | Każde robimy pod jedną firmę i jej sposób pracy. | Każde *pod jedną firmę* |
-| 5 | obaj | Od 23 grudnia codziennie pokazujemy, jak to działa. | Od 23 grudnia. *Obserwuj.* |
+- Etykieta: Znasz to?
+- Nagłówek: Kopiuj. Wklej. *Kopiuj. Wklej.* · stempel: STOP
+- Podpis: Od tego jest AI. Budujemy narzędzia, które robią to za zespół.
 
-Jeśli nie chcecie się nagrywać, zastępuję tę rolkę animacją z Waszym zdjęciem i lektorem, z tym samym tekstem.
+**P1 (pon. 14.12) – „Zamówienia ręcznie?”** · rolka z robotem, 23 s · `marketing/filmy/p1-zamowienia-recznie.mp4`
 
-**P3 (pt. 18.12) – „Narzędzia AI pod jedną firmę”** · grafika typu 1, motyw grafit, układ z listą
-
-- Etykieta: Co robimy
-- Nagłówek: Narzędzia AI *pod jedną firmę*
-- Lista: 1. Rozmawiamy z Twoim zespołem · 2. Budujemy pod Twój proces · 3. Wdrażamy i zostajemy
-
-**P4 (sob. 19.12) – „Czy trzeba znać się na AI?”** · rolka typu 2 z robotem, zapowiedź serii, ok. 18 s
+Druga wersja. Pierwszą („Znowu to samo”, 27 s) Antek odrzucił: była zbyt monotonna, a hook nie mówił, o co chodzi.
 
 | # | Obraz | Napis na ekranie | Lektor |
 |---|---|---|---|
-| 1 | Robot macha | Czy trzeba *znać się na AI*, żeby z niej korzystać? | Czy trzeba znać się na AI, żeby z niej korzystać? |
-| 2 | Robot się zastanawia, nowy rekwizyt: samochód z otwartą maską | Nie. Nie znasz silnika, a *jeździsz autem*. | Nie. Nie musisz znać silnika, żeby jeździć autem. |
-| 3 | Robot tłumaczy, rekwizyt: trzy punkty zapalają się po kolei | Wystarczy wiedzieć: *co umie, czego nie umie* i jak ją poprosić. | Wystarczy wiedzieć, co umie, czego nie umie i jak ją poprosić. |
-| 4 | Robot się cieszy | Tego uczę w serii *AI po ludzku*. | Tego uczę w serii AI po ludzku. |
-| 5 | Robot macha, kartka z kalendarza „23” | Start 23 grudnia. *Obserwuj Mytome.* | Start dwudziestego trzeciego grudnia. Obserwuj Mytome. |
+| 1 | Robot się zastanawia, stempel „DOŚĆ” | Przepisujesz *zamówienia*? AI zrobi to za Ciebie. | Ręcznie przepisujesz zamówienia z maili? Dość! AI zrobi to za Ciebie. |
+| 2 | Mail z zamówieniem przepisywany do tabeli, jedna komórka z błędem | Mail. Tabela. *Literówka.* I tak w kółko. | Mail, tabela, literówka. I tak w kółko. |
+| 3 | Tabela wypełnia się sama, znaczek „gotowy wpis” | Nasze narzędzie *wpisuje samo*. Ty tylko sprawdzasz. | Nasze narzędzie czyta maila i wpisuje samo. Ty tylko sprawdzasz. |
+| 4 | Robot się cieszy | Od 23 grudnia *codziennie o AI*. Obserwuj Mytome, żeby nie przegapić. | Od dwudziestego trzeciego grudnia codziennie o AI. Obserwuj nas, żeby nie przegapić. |
 
----
+**G2 (wt. 15.12)** · grafika `przed-2-nie-znasz-sie-na-ai.png`, motyw kreda
 
-### Rozbieg
+- Etykieta: Bez obaw
+- Nagłówek: Nie znasz się *na AI*? · stempel: I DOBRZE
+- Podpis: Nie musisz. Wystarczy, że znasz swoją firmę.
 
-**P5 (nd. 20.12) – pytanie do widzów** · grafika, motyw kreda, układ z listą
+**P2 (śr. 16.12) – „AI tylko dla korporacji?”** · rolka z robotem, 25 s · `marketing/filmy/p2-ai-dla-korporacji.mp4`
 
-- Etykieta: Pytanie do Ciebie
-- Nagłówek: Co zabiera Twojemu zespołowi *najwięcej czasu*?
+| # | Obraz | Napis na ekranie | Lektor |
+|---|---|---|---|
+| 1 | Robot się zastanawia, stempel „BZDURA” | AI tylko dla *korporacji*? Mała firma też może. | AI tylko dla korporacji? Bzdura! Mała firma też może. |
+| 2 | Lista zadań, przy pierwszym wskakuje znaczek „start” | Nie zaczynasz od rewolucji. Zaczynasz od *jednego zadania*. | Nie zaczynasz od rewolucji. Zaczynasz od jednego zadania. |
+| 3 | Robot z zegarem | Tego, które *najbardziej męczy* Twój zespół. | Tego, które najbardziej męczy Twój zespół. |
+| 4 | Tabela wypełnia się sama, znaczek „gotowy wpis” | A my budujemy do niego *narzędzie AI*. | A my budujemy do niego narzędzie AI. |
+| 5 | Robot się cieszy | Od 23 grudnia *codziennie o AI*. Obserwuj Mytome, żeby nie przegapić. | Od dwudziestego trzeciego grudnia codziennie o AI. Obserwuj nas, żeby nie przegapić. |
+
+**G3 (czw. 17.12)** · grafika `przed-3-co-kradnie-czas.png`, motyw grafit, układ z listą
+
+- Etykieta: Napisz numer w komentarzu
+- Nagłówek: Co *kradnie czas* Twojemu zespołowi?
 - Lista: 1. Przepisywanie zamówień · 2. Faktury i dokumenty · 3. Oferty i wyceny · 4. Te same pytania klientów
 - Opis: prośba o numer w komentarzu. Na Instagramie to samo jako ankieta w relacji. Odpowiedzi podpowiedzą, od którego tematu zacząć styczeń.
 
-**Z (pon. 21.12) – zwiastun serii** · rolka, ok. 12 s
+**P3 (pt. 18.12) – „Faktury ręcznie?”** · rolka z robotem, 21 s · `marketing/filmy/p3-faktury-recznie.mp4`
 
 | # | Obraz | Napis na ekranie | Lektor |
 |---|---|---|---|
-| 1 | Robot macha | Cześć. Jestem robotem z *Mytome*. | Cześć. Jestem robotem z Mytome. |
-| 2 | Robot tłumaczy, obok kartka z kalendarza „23” | Od 23 grudnia *codziennie* tłumaczę AI. Krótko i prosto. | Od dwudziestego trzeciego grudnia codziennie tłumaczę AI. Krótko i prosto. |
-| 3 | Robot się cieszy | *Obserwuj*, żeby nie przegapić. | Obserwuj, żeby nie przegapić. |
+| 1 | Robot się zastanawia, stempel „PO CO?” | Faktury *ręcznie*? Jest na to sposób. | Nadal wklepujesz faktury ręcznie? Po co? Jest na to sposób. |
+| 2 | Robot z zegarem | Kwota. Termin. Numer. *Znak po znaku.* | Kwota, termin, numer. Znak po znaku. |
+| 3 | Faktura, podświetlają się pola „Kwota” i „Termin” | AI *znajduje je sama*. Ty tylko sprawdzasz. | AI znajduje je sama. Ty tylko sprawdzasz. |
+| 4 | Robot się cieszy | Od 23 grudnia *codziennie o AI*. Obserwuj Mytome, żeby nie przegapić. | Od dwudziestego trzeciego grudnia codziennie o AI. Obserwuj nas, żeby nie przegapić. |
 
-**N0 (wt. 22.12) – zapowiedź** · grafika, motyw grafit, układ z podpisem
+**G4 (sob. 19.12)** · grafika `przed-4-u-nas-nie-zadziala.png`, motyw kreda
 
-- Etykieta: Od 23 grudnia
-- Nagłówek: 12 dni. *AI po ludzku.*
-- Podpis: Codziennie krótka lekcja z robotem i jeden przykład z życia firmy.
+- Etykieta: Najczęstsza wymówka
+- Nagłówek: „U nas AI *nie zadziała*.” · stempel: SPRAWDŹ
+- Podpis: Opisz jeden problem. Powiemy uczciwie, czy da się z nim coś zrobić.
+
+**P4 (nd. 20.12) – „AI zabierze Ci pracę?”** · rolka z robotem, 21 s · `marketing/filmy/p4-ai-zabierze-prace.mp4`
+
+| # | Obraz | Napis na ekranie | Lektor |
+|---|---|---|---|
+| 1 | Robot się zastanawia, stempel „NIE” | AI zabierze Ci *pracę*? Zabierze Ci nudną robotę. | AI zabierze Ci pracę? Nie! Zabierze Ci nudną robotę. |
+| 2 | Lista „Nudna robota”, przy każdym wierszu wskakuje znaczek „AI” | Przepisywanie. Kopiowanie. *Te same maile.* | Przepisywanie. Kopiowanie. Te same maile. |
+| 3 | Lista „Zostaje u ludzi”, znaczki „Ty” | Decyzje i klienci *zostają u ludzi*. | Decyzje i klienci zostają u ludzi. |
+| 4 | Robot się cieszy | Od 23 grudnia *codziennie o AI*. Obserwuj Mytome, żeby nie przegapić. | Od dwudziestego trzeciego grudnia codziennie o AI. Obserwuj nas, żeby nie przegapić. |
+
+**G5 (pon. 21.12)** · grafika `przed-5-start-23-grudnia.png`, motyw grafit
+
+- Etykieta: Za 2 dni
+- Nagłówek: 12 dni. *24 rolki* o AI. · stempel: OD 23.12
+- Podpis: Rano AI od zera. Wieczorem AI w Twojej firmie. Obserwuj, żeby nie przegapić.
+
+**P5 (wt. 22.12) – „Start jutro”** · rolka z robotem, 21 s · `marketing/filmy/p5-jutro-start.mp4`
+
+| # | Obraz | Napis na ekranie | Lektor |
+|---|---|---|---|
+| 1 | Robot się zastanawia, stempel „KONIEC” | AI to *czarna magia*? Od jutra tłumaczymy po ludzku. | AI to dla Ciebie czarna magia? Koniec z tym! Od jutra tłumaczymy po ludzku. |
+| 2 | Kartka z kalendarza „23” | Od 23 grudnia *dwie rolki dziennie*. | Od dwudziestego trzeciego grudnia dwie rolki dziennie. |
+| 3 | Lista „Codziennie”: AI od zera – rano, AI w firmie – wieczór | Rano: *AI od zera*. Wieczorem: *AI w Twojej firmie*. | Rano: AI od zera. Wieczorem: AI w Twojej firmie. |
+| 4 | Robot się cieszy | Obserwuj *teraz*. Start już jutro. | Obserwuj nas teraz. Start już jutro! |
+
+Rolka P5 mówi „od jutra”, więc musi wyjść dokładnie 22 grudnia.
+
+**Do wyboru: „Kto za tym stoi”** · rolka nagrana telefonem przez Was, ok. 20 s, bez lektora
+
+Pion, w jasnym miejscu, obaj w kadrze, telefon na wysokości oczu. Jedno ujęcie wystarczy: chodzi o to, żeby było widać ludzi. Antek: „Cześć, jestem Antek.” Maks: „A ja Maks. Razem prowadzimy Mytome.” Dalej jedno zdanie o tym, co budujecie, i „Od 23 grudnia codziennie pokazujemy, jak to działa”. Napisy dodaję w montażu.
 
 ---
 
@@ -594,11 +623,11 @@ Opis łączy z artykułem: z narzędziem w firmie jest tak samo, pierwsze tygodn
 |---|---|---|
 | Rolki „Co robimy” R0–R11 | 12 | nowe sceny „ekran pracy” w silniku filmów + wspólna plansza końcowa |
 | Rolki edukacyjne E0, E2–E11 | 11 | ten sam silnik co odcinek 1; kilkanaście nowych rekwizytów |
-| Zwiastun Z | 1 | robot, trzy sceny |
-| Rolki sprzed startu P1, P4 | 2 | P1 gotowa (z robotem, 27 s), P4 z robotem |
-| Rolka P2 „Kto za tym stoi” | 1 | nagrywacie telefonem, ja dodaję napisy i montuję |
-| Grafiki N0–N5, P3, P5 | 8 | siedem w istniejących układach, N1 wymaga nowego układu dwóch kolumn |
-| Opisy: 36 nowych publikacji | 36 × Instagram i Facebook + 18 × LinkedIn | piszę przy produkcji |
+| Rolki sprzed startu P1–P5 | 5 | gotowe, do akceptacji |
+| Grafiki sprzed startu G1–G5 | 5 | gotowe, do akceptacji |
+| Rolka „Kto za tym stoi” | 1 | do wyboru; nagrywacie telefonem, ja dodaję napisy i montuję |
+| Grafiki N1–N5 | 5 | cztery w istniejących układach, N1 wymaga nowego układu dwóch kolumn |
+| Opisy: 39 nowych publikacji | 39 × Instagram i Facebook + 17 × LinkedIn | piszę przy produkcji |
 | Relacje na Instagramie z linkiem do artykułu | 5 | kadr z grafiki zapowiadającej + naklejka linku |
 | Wspólne zdjęcie Maksa i Antka do S1 | 1 | opcjonalnie; zadziała lepiej niż grafika |
 
@@ -620,7 +649,7 @@ Przegląd wyników 4 stycznia: które rolki ludzie oglądali do końca i które 
 
 Budżet nie został podany. Plan zakłada 0 zł na reklamę.
 
-- **Lektor.** ElevenLabs liczy jeden kredyt za znak. Konto (plan darmowy) ma 10 000 kredytów miesięcznie, zużyte jest ok. 1315 (w tym 329 na gotową rolkę P1), odnowienie nastąpi 8 stycznia. Zostaje ok. 8685. Lektor w 25 filmach do nagrania (24 rolki i zwiastun; P2 nagrywacie sami) ma razem ok. 6720 znaków, licząc wspólną planszę końcową nagraną raz. Po nagraniu wszystkiego zostaje ok. 1960 kredytów: na poprawki i na dwie rolki z 4 i 6 stycznia, które wypadają jeszcze przed odnowieniem limitu.
+- **Lektor.** ElevenLabs liczy jeden kredyt za znak. Konto (plan darmowy) ma 10 000 kredytów miesięcznie, odnowienie nastąpi 8 stycznia. Stan na 9 grudnia: zużyte 3945, zostaje 6055. Cztery nowe rolki sprzed startu kosztowały 871 kredytów, druga wersja P1 197, a ok. 1560 kredytów zeszło poza tą rozmową. Lektor w 23 rolkach fazy uderzenia (E0, E2–E11, R0–R11) ma ok. 6340 znaków, czyli o ok. 290 więcej, niż zostało. **Limit nie wystarczy bez zmian:** trzeba skrócić scenariusze o kilka zdań, puścić część rolek tylko z napisami i dźwiękami albo przejść na płatny plan. Na poprawki i na rolki z 4 i 6 stycznia kredytów w tym układzie nie ma.
 - **Gdzie pieniądze dałyby najwięcej.** Promowanie w styczniu jednej, najlepiej oglądanej rolki „Co robimy” wśród właścicieli firm w promieniu ok. 30 km od Grodziska. Sensowny test to 300–500 zł. To decyzja właścicieli, nie element tego planu.
 
 ## 9. Ryzyka
@@ -628,18 +657,18 @@ Budżet nie został podany. Plan zakłada 0 zł na reklamę.
 | Ryzyko | Co robimy |
 |---|---|
 | W Wigilię i Boże Narodzenie mało kto myśli o firmie | Rano lekka rolka edukacyjna, sprzedażowa wieczorem. Rolki żyją dłużej niż dzień, więc zbierają widzów także po świętach. Zgłoszeń spodziewamy się po 4 stycznia |
-| 27 rolek i 8 grafik w dwa tygodnie to dużo do akceptowania | Trzy tury akceptacji (13, 15–16 i 18–19 grudnia), poprawki do 22 grudnia. Jeśli coś nie zdąży, w pierwszej kolejności wypadają drugie dni pakietów (R2, R4, R6, R8, R10) |
-| Limit lektora się skończy przed 8 stycznia | Krótkie teksty, wspólna plansza końcowa, poprawki nagrywane po jednej scenie. W ostateczności płatny plan ElevenLabs albo część rolek tylko z napisami i dźwiękami |
+| 23 rolki i 5 grafik fazy uderzenia to dużo do akceptowania | Dwie tury akceptacji (15–16 i 18–19 grudnia), poprawki do 22 grudnia. Jeśli coś nie zdąży, w pierwszej kolejności wypadają drugie dni pakietów (R2, R4, R6, R8, R10) |
+| Limit lektora nie wystarczy na całą fazę uderzenia (brakuje ok. 290 kredytów, bez zapasu na poprawki) | Decyzja przed nagraniami: skrócenie tekstów, część rolek bez lektora albo płatny plan. Do tego krótkie teksty, wspólna plansza końcowa, poprawki nagrywane po jednej scenie. W ostateczności płatny plan ElevenLabs albo część rolek tylko z napisami i dźwiękami |
 | Artykuł nie pojawi się na stronie w święta | Automatyczne budowanie strony raz dziennie, ustawione i sprawdzone przed 22 grudnia |
 | Trzy publikacje dziennie zmęczą obserwujących | Dwa wyraźnie różne typy i stałe godziny. LinkedIn dostaje jedną publikację dziennie |
 | Brak dowodów (opinii, wdrożeń) | Nie podajemy liczb ani obietnic. Pierwsze demo wchodzi do kalendarza na styczeń |
 | Głos Oscar nie przejdzie oceny | Decyzja do 10 grudnia. Zmiana głosu oznacza ponowne nagranie odcinka 1 (465 znaków) |
-| Publikacje sprzed startu nie zdążą na 14 grudnia | Zależą od decyzji do 10 grudnia. Jeśli się przesuną, zaczynamy od S1 i P3 (grafiki), a rolki dochodzą, gdy będą gotowe |
+| Publikacje sprzed startu nie dostaną akceptacji przed 13 grudnia | Zaczynamy dzień albo dwa później i zagęszczamy: dwie publikacje jednego dnia. P5 musi zostać na 22 grudnia |
 
 ## 10. Następne kroki
 
-1. Twoje decyzje z początku dokumentu, najpilniej: ocena głosu Oscar, publikacje na 14–23 grudnia, godziny.
+1. Twoje decyzje z początku dokumentu, najpilniej: akceptacja rolek i grafik sprzed startu (w tym odsłuch lektora), limit lektora, godziny.
 2. Po zgodzie przenoszę nowe daty do `posty.json`, `harmonogram.csv` i `content-calendar.md`.
-3. Produkcja w trzech turach (sekcja 5) i akceptacja 13, 15–16 oraz 18–19 grudnia.
+3. Produkcja fazy uderzenia w dwóch turach (sekcja 5) i akceptacja 15–16 oraz 18–19 grudnia.
 4. Domena, automatyczne budowanie strony i statystyki przed 22 grudnia.
 5. Cztery nowe artykuły i scenariusze na styczeń w czasie, gdy trwa faza uderzenia.

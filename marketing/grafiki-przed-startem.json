@@ -1,0 +1,10 @@
+{
+  "opis": "Grafiki na dni przed startem serii (13–21 grudnia). Generowanie: node marketing/grafiki.mjs marketing/grafiki-przed-startem.json",
+  "posty": [
+    { "nr": "przed-1", "data": "2026-12-13", "grafika": { "plik": "przed-1-kopiuj-wklej.png", "motyw": "grafit", "etykieta": "Znasz to?", "naglowek": "Kopiuj. Wklej. <em>Kopiuj. Wklej.</em>", "stempel": "STOP", "podpis": "Od tego jest AI. Budujemy narzędzia, które robią to za zespół.", "tlo": "grafiki/tla/kopiuj-wklej-ilustracja.png", "naglowekRozmiar": 88, "podpisMax": 460, "podpisRozmiar": 36 } },
+    { "nr": "przed-2", "data": "2026-12-15", "grafika": { "plik": "przed-2-nie-znasz-sie-na-ai.png", "motyw": "kreda", "etykieta": "Bez obaw", "naglowek": "Nie znasz się <em>na AI</em>?", "stempel": "I DOBRZE", "podpis": "Nie musisz. Wystarczy, że znasz swoją firmę.", "tlo": "grafiki/tla/znasz-firme-ilustracja.png", "tloPrzesun": 50, "podpisMax": 440 } },
+    { "nr": "przed-3", "data": "2026-12-17", "grafika": { "plik": "przed-3-co-kradnie-czas.png", "motyw": "grafit", "etykieta": "Napisz numer w komentarzu", "naglowek": "Co <em>kradnie czas</em> Twojemu zespołowi?", "lista": ["Przepisywanie zamówień", "Faktury i dokumenty", "Oferty i wyceny", "Te same pytania klientów"], "tlo": "grafiki/tla/kradnie-czas-ilustracja.png", "tloPrzesun": 85 } },
+    { "nr": "przed-4", "data": "2026-12-19", "grafika": { "plik": "przed-4-u-nas-nie-zadziala.png", "motyw": "kreda", "etykieta": "Najczęstsza wymówka", "naglowek": "„U nas AI <em>nie zadziała</em>.”", "stempel": "SPRAWDŹ", "podpis": "Opisz jeden problem. Powiemy uczciwie, czy da się z nim coś zrobić.", "tlo": "grafiki/tla/sprawdz-ilustracja.png", "tloPrzesun": 140, "naglowekRozmiar": 88, "podpisMax": 500, "podpisRozmiar": 38 } },
+    { "nr": "przed-5", "data": "2026-12-21", "grafika": { "plik": "przed-5-start-23-grudnia.png", "motyw": "grafit", "etykieta": "Za 2 dni", "naglowek": "12 dni. <em>24 rolki</em> o AI.", "stempel": "OD 23.12", "podpis": "Rano AI od zera. Wieczorem AI w Twojej firmie. Obserwuj, żeby nie przegapić.", "tlo": "grafiki/tla/start-rolek-ilustracja.png", "tloPrzesun": 40, "podpisMax": 500, "podpisRozmiar": 36 } }
+  ]
+}
